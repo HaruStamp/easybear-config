@@ -2510,42 +2510,191 @@
                       }
                     },
                     "value": {
-                      "op": "lookup",
-                      "table": "charBoard",
-                      "key": {
-                        "op": "concat",
-                        "parts": [
-                          "{values.svChar}|{values.svCharSrc}",
-                          {
-                            "op": "block",
-                            "sep": "",
-                            "parts": [
+                      "op": "block",
+                      "sep": "",
+                      "parts": [
+                        {
+                          "when": {
+                            "op": "and",
+                            "list": [
                               {
-                                "when": {
-                                  "op": "and",
+                                "op": "eq",
+                                "a": "{values.svCharSrc}",
+                                "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                              },
+                              {
+                                "op": "eq",
+                                "a": "{values.svChar}",
+                                "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "or",
                                   "list": [
                                     {
-                                      "op": "not",
-                                      "a": {
-                                        "op": "eq",
-                                        "a": "{values.svChar}",
-                                        "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                      }
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์จริง"
                                     },
                                     {
-                                      "op": "gte",
-                                      "a": "{values.svPets}",
-                                      "b": 1
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์ทำตัวเหมือนคน"
+                                    },
+                                    {
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์เลี้ยง + เจ้าของ"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "eq",
+                                  "a": "{values.charLook}",
+                                  "b": ""
+                                }
+                              }
+                            ]
+                          },
+                          "value": {
+                            "op": "concat",
+                            "parts": [
+                              {
+                                "op": "lookup",
+                                "table": "charBoardLook",
+                                "key": {
+                                  "op": "concat",
+                                  "parts": [
+                                    "{values.svChar}|{values.svCharSrc}",
+                                    {
+                                      "op": "block",
+                                      "sep": "",
+                                      "parts": [
+                                        {
+                                          "when": {
+                                            "op": "and",
+                                            "list": [
+                                              {
+                                                "op": "not",
+                                                "a": {
+                                                  "op": "eq",
+                                                  "a": "{values.svChar}",
+                                                  "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                                }
+                                              },
+                                              {
+                                                "op": "gte",
+                                                "a": "{values.svPets}",
+                                                "b": 1
+                                              }
+                                            ]
+                                          },
+                                          "value": "|pets"
+                                        }
+                                      ]
                                     }
                                   ]
                                 },
-                                "value": "|pets"
-                              }
+                                "fallback": ""
+                              },
+                              " · ชุดทุกช่อง: {values.charLook}"
                             ]
                           }
-                        ]
-                      },
-                      "fallback": ""
+                        },
+                        {
+                          "when": {
+                            "op": "not",
+                            "a": {
+                              "op": "and",
+                              "list": [
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCharSrc}",
+                                  "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svChar}",
+                                  "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "or",
+                                    "list": [
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์จริง"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์ทำตัวเหมือนคน"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์เลี้ยง + เจ้าของ"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "eq",
+                                    "a": "{values.charLook}",
+                                    "b": ""
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "value": {
+                            "op": "lookup",
+                            "table": "charBoard",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "fallback": ""
+                          }
+                        }
+                      ]
                     }
                   },
                   {
@@ -4170,42 +4319,191 @@
                       }
                     },
                     "value": {
-                      "op": "lookup",
-                      "table": "charBoard",
-                      "key": {
-                        "op": "concat",
-                        "parts": [
-                          "{values.svChar}|{values.svCharSrc}",
-                          {
-                            "op": "block",
-                            "sep": "",
-                            "parts": [
+                      "op": "block",
+                      "sep": "",
+                      "parts": [
+                        {
+                          "when": {
+                            "op": "and",
+                            "list": [
                               {
-                                "when": {
-                                  "op": "and",
+                                "op": "eq",
+                                "a": "{values.svCharSrc}",
+                                "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                              },
+                              {
+                                "op": "eq",
+                                "a": "{values.svChar}",
+                                "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "or",
                                   "list": [
                                     {
-                                      "op": "not",
-                                      "a": {
-                                        "op": "eq",
-                                        "a": "{values.svChar}",
-                                        "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                      }
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์จริง"
                                     },
                                     {
-                                      "op": "gte",
-                                      "a": "{values.svPets}",
-                                      "b": 1
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์ทำตัวเหมือนคน"
+                                    },
+                                    {
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์เลี้ยง + เจ้าของ"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "eq",
+                                  "a": "{values.charLook}",
+                                  "b": ""
+                                }
+                              }
+                            ]
+                          },
+                          "value": {
+                            "op": "concat",
+                            "parts": [
+                              {
+                                "op": "lookup",
+                                "table": "charBoardLook",
+                                "key": {
+                                  "op": "concat",
+                                  "parts": [
+                                    "{values.svChar}|{values.svCharSrc}",
+                                    {
+                                      "op": "block",
+                                      "sep": "",
+                                      "parts": [
+                                        {
+                                          "when": {
+                                            "op": "and",
+                                            "list": [
+                                              {
+                                                "op": "not",
+                                                "a": {
+                                                  "op": "eq",
+                                                  "a": "{values.svChar}",
+                                                  "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                                }
+                                              },
+                                              {
+                                                "op": "gte",
+                                                "a": "{values.svPets}",
+                                                "b": 1
+                                              }
+                                            ]
+                                          },
+                                          "value": "|pets"
+                                        }
+                                      ]
                                     }
                                   ]
                                 },
-                                "value": "|pets"
-                              }
+                                "fallback": ""
+                              },
+                              " · ชุดทุกช่อง: {values.charLook}"
                             ]
                           }
-                        ]
-                      },
-                      "fallback": ""
+                        },
+                        {
+                          "when": {
+                            "op": "not",
+                            "a": {
+                              "op": "and",
+                              "list": [
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCharSrc}",
+                                  "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svChar}",
+                                  "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "or",
+                                    "list": [
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์จริง"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์ทำตัวเหมือนคน"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์เลี้ยง + เจ้าของ"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "eq",
+                                    "a": "{values.charLook}",
+                                    "b": ""
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "value": {
+                            "op": "lookup",
+                            "table": "charBoard",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "fallback": ""
+                          }
+                        }
+                      ]
                     }
                   },
                   {
@@ -5888,42 +6186,191 @@
                       }
                     },
                     "value": {
-                      "op": "lookup",
-                      "table": "charBoard",
-                      "key": {
-                        "op": "concat",
-                        "parts": [
-                          "{values.svChar}|{values.svCharSrc}",
-                          {
-                            "op": "block",
-                            "sep": "",
-                            "parts": [
+                      "op": "block",
+                      "sep": "",
+                      "parts": [
+                        {
+                          "when": {
+                            "op": "and",
+                            "list": [
                               {
-                                "when": {
-                                  "op": "and",
+                                "op": "eq",
+                                "a": "{values.svCharSrc}",
+                                "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                              },
+                              {
+                                "op": "eq",
+                                "a": "{values.svChar}",
+                                "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "or",
                                   "list": [
                                     {
-                                      "op": "not",
-                                      "a": {
-                                        "op": "eq",
-                                        "a": "{values.svChar}",
-                                        "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                      }
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์จริง"
                                     },
                                     {
-                                      "op": "gte",
-                                      "a": "{values.svPets}",
-                                      "b": 1
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์ทำตัวเหมือนคน"
+                                    },
+                                    {
+                                      "op": "eq",
+                                      "a": "{values.svCast}",
+                                      "b": "สัตว์เลี้ยง + เจ้าของ"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "op": "not",
+                                "a": {
+                                  "op": "eq",
+                                  "a": "{values.charLook}",
+                                  "b": ""
+                                }
+                              }
+                            ]
+                          },
+                          "value": {
+                            "op": "concat",
+                            "parts": [
+                              {
+                                "op": "lookup",
+                                "table": "charBoardLook",
+                                "key": {
+                                  "op": "concat",
+                                  "parts": [
+                                    "{values.svChar}|{values.svCharSrc}",
+                                    {
+                                      "op": "block",
+                                      "sep": "",
+                                      "parts": [
+                                        {
+                                          "when": {
+                                            "op": "and",
+                                            "list": [
+                                              {
+                                                "op": "not",
+                                                "a": {
+                                                  "op": "eq",
+                                                  "a": "{values.svChar}",
+                                                  "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                                }
+                                              },
+                                              {
+                                                "op": "gte",
+                                                "a": "{values.svPets}",
+                                                "b": 1
+                                              }
+                                            ]
+                                          },
+                                          "value": "|pets"
+                                        }
+                                      ]
                                     }
                                   ]
                                 },
-                                "value": "|pets"
-                              }
+                                "fallback": ""
+                              },
+                              " · ชุดทุกช่อง: {values.charLook}"
                             ]
                           }
-                        ]
-                      },
-                      "fallback": ""
+                        },
+                        {
+                          "when": {
+                            "op": "not",
+                            "a": {
+                              "op": "and",
+                              "list": [
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCharSrc}",
+                                  "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svChar}",
+                                  "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "or",
+                                    "list": [
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์จริง"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์ทำตัวเหมือนคน"
+                                      },
+                                      {
+                                        "op": "eq",
+                                        "a": "{values.svCast}",
+                                        "b": "สัตว์เลี้ยง + เจ้าของ"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "op": "not",
+                                  "a": {
+                                    "op": "eq",
+                                    "a": "{values.charLook}",
+                                    "b": ""
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "value": {
+                            "op": "lookup",
+                            "table": "charBoard",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "fallback": ""
+                          }
+                        }
+                      ]
                     }
                   },
                   {
@@ -7633,42 +8080,191 @@
                   }
                 },
                 "value": {
-                  "op": "lookup",
-                  "table": "charVideoEN",
-                  "key": {
-                    "op": "concat",
-                    "parts": [
-                      "{values.svChar}|{values.svCharSrc}",
-                      {
-                        "op": "block",
-                        "sep": "",
-                        "parts": [
+                  "op": "block",
+                  "sep": "",
+                  "parts": [
+                    {
+                      "when": {
+                        "op": "and",
+                        "list": [
                           {
-                            "when": {
-                              "op": "and",
+                            "op": "eq",
+                            "a": "{values.svCharSrc}",
+                            "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                          },
+                          {
+                            "op": "eq",
+                            "a": "{values.svChar}",
+                            "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "or",
                               "list": [
                                 {
-                                  "op": "not",
-                                  "a": {
-                                    "op": "eq",
-                                    "a": "{values.svChar}",
-                                    "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                  }
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์จริง"
                                 },
                                 {
-                                  "op": "gte",
-                                  "a": "{values.svPets}",
-                                  "b": 1
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์ทำตัวเหมือนคน"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์เลี้ยง + เจ้าของ"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "eq",
+                              "a": "{values.charLook}",
+                              "b": ""
+                            }
+                          }
+                        ]
+                      },
+                      "value": {
+                        "op": "concat",
+                        "parts": [
+                          {
+                            "op": "lookup",
+                            "table": "charVideoENLook",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
                                 }
                               ]
                             },
-                            "value": "|pets"
-                          }
+                            "fallback": ""
+                          },
+                          " Outfit in every shot: {values.charLook}."
                         ]
                       }
-                    ]
-                  },
-                  "fallback": ""
+                    },
+                    {
+                      "when": {
+                        "op": "not",
+                        "a": {
+                          "op": "and",
+                          "list": [
+                            {
+                              "op": "eq",
+                              "a": "{values.svCharSrc}",
+                              "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                            },
+                            {
+                              "op": "eq",
+                              "a": "{values.svChar}",
+                              "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "or",
+                                "list": [
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์จริง"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์ทำตัวเหมือนคน"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์เลี้ยง + เจ้าของ"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "eq",
+                                "a": "{values.charLook}",
+                                "b": ""
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "value": {
+                        "op": "lookup",
+                        "table": "charVideoEN",
+                        "key": {
+                          "op": "concat",
+                          "parts": [
+                            "{values.svChar}|{values.svCharSrc}",
+                            {
+                              "op": "block",
+                              "sep": "",
+                              "parts": [
+                                {
+                                  "when": {
+                                    "op": "and",
+                                    "list": [
+                                      {
+                                        "op": "not",
+                                        "a": {
+                                          "op": "eq",
+                                          "a": "{values.svChar}",
+                                          "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                        }
+                                      },
+                                      {
+                                        "op": "gte",
+                                        "a": "{values.svPets}",
+                                        "b": 1
+                                      }
+                                    ]
+                                  },
+                                  "value": "|pets"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "fallback": ""
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -11457,42 +12053,191 @@
                   }
                 },
                 "value": {
-                  "op": "lookup",
-                  "table": "charVideoEN",
-                  "key": {
-                    "op": "concat",
-                    "parts": [
-                      "{values.svChar}|{values.svCharSrc}",
-                      {
-                        "op": "block",
-                        "sep": "",
-                        "parts": [
+                  "op": "block",
+                  "sep": "",
+                  "parts": [
+                    {
+                      "when": {
+                        "op": "and",
+                        "list": [
                           {
-                            "when": {
-                              "op": "and",
+                            "op": "eq",
+                            "a": "{values.svCharSrc}",
+                            "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                          },
+                          {
+                            "op": "eq",
+                            "a": "{values.svChar}",
+                            "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "or",
                               "list": [
                                 {
-                                  "op": "not",
-                                  "a": {
-                                    "op": "eq",
-                                    "a": "{values.svChar}",
-                                    "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                  }
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์จริง"
                                 },
                                 {
-                                  "op": "gte",
-                                  "a": "{values.svPets}",
-                                  "b": 1
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์ทำตัวเหมือนคน"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์เลี้ยง + เจ้าของ"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "eq",
+                              "a": "{values.charLook}",
+                              "b": ""
+                            }
+                          }
+                        ]
+                      },
+                      "value": {
+                        "op": "concat",
+                        "parts": [
+                          {
+                            "op": "lookup",
+                            "table": "charVideoENLook",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
                                 }
                               ]
                             },
-                            "value": "|pets"
-                          }
+                            "fallback": ""
+                          },
+                          " Outfit in every shot: {values.charLook}."
                         ]
                       }
-                    ]
-                  },
-                  "fallback": ""
+                    },
+                    {
+                      "when": {
+                        "op": "not",
+                        "a": {
+                          "op": "and",
+                          "list": [
+                            {
+                              "op": "eq",
+                              "a": "{values.svCharSrc}",
+                              "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                            },
+                            {
+                              "op": "eq",
+                              "a": "{values.svChar}",
+                              "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "or",
+                                "list": [
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์จริง"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์ทำตัวเหมือนคน"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์เลี้ยง + เจ้าของ"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "eq",
+                                "a": "{values.charLook}",
+                                "b": ""
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "value": {
+                        "op": "lookup",
+                        "table": "charVideoEN",
+                        "key": {
+                          "op": "concat",
+                          "parts": [
+                            "{values.svChar}|{values.svCharSrc}",
+                            {
+                              "op": "block",
+                              "sep": "",
+                              "parts": [
+                                {
+                                  "when": {
+                                    "op": "and",
+                                    "list": [
+                                      {
+                                        "op": "not",
+                                        "a": {
+                                          "op": "eq",
+                                          "a": "{values.svChar}",
+                                          "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                        }
+                                      },
+                                      {
+                                        "op": "gte",
+                                        "a": "{values.svPets}",
+                                        "b": 1
+                                      }
+                                    ]
+                                  },
+                                  "value": "|pets"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "fallback": ""
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -15281,42 +16026,191 @@
                   }
                 },
                 "value": {
-                  "op": "lookup",
-                  "table": "charVideoEN",
-                  "key": {
-                    "op": "concat",
-                    "parts": [
-                      "{values.svChar}|{values.svCharSrc}",
-                      {
-                        "op": "block",
-                        "sep": "",
-                        "parts": [
+                  "op": "block",
+                  "sep": "",
+                  "parts": [
+                    {
+                      "when": {
+                        "op": "and",
+                        "list": [
                           {
-                            "when": {
-                              "op": "and",
+                            "op": "eq",
+                            "a": "{values.svCharSrc}",
+                            "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                          },
+                          {
+                            "op": "eq",
+                            "a": "{values.svChar}",
+                            "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "or",
                               "list": [
                                 {
-                                  "op": "not",
-                                  "a": {
-                                    "op": "eq",
-                                    "a": "{values.svChar}",
-                                    "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
-                                  }
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์จริง"
                                 },
                                 {
-                                  "op": "gte",
-                                  "a": "{values.svPets}",
-                                  "b": 1
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์ทำตัวเหมือนคน"
+                                },
+                                {
+                                  "op": "eq",
+                                  "a": "{values.svCast}",
+                                  "b": "สัตว์เลี้ยง + เจ้าของ"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "op": "not",
+                            "a": {
+                              "op": "eq",
+                              "a": "{values.charLook}",
+                              "b": ""
+                            }
+                          }
+                        ]
+                      },
+                      "value": {
+                        "op": "concat",
+                        "parts": [
+                          {
+                            "op": "lookup",
+                            "table": "charVideoENLook",
+                            "key": {
+                              "op": "concat",
+                              "parts": [
+                                "{values.svChar}|{values.svCharSrc}",
+                                {
+                                  "op": "block",
+                                  "sep": "",
+                                  "parts": [
+                                    {
+                                      "when": {
+                                        "op": "and",
+                                        "list": [
+                                          {
+                                            "op": "not",
+                                            "a": {
+                                              "op": "eq",
+                                              "a": "{values.svChar}",
+                                              "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                            }
+                                          },
+                                          {
+                                            "op": "gte",
+                                            "a": "{values.svPets}",
+                                            "b": 1
+                                          }
+                                        ]
+                                      },
+                                      "value": "|pets"
+                                    }
+                                  ]
                                 }
                               ]
                             },
-                            "value": "|pets"
-                          }
+                            "fallback": ""
+                          },
+                          " Outfit in every shot: {values.charLook}."
                         ]
                       }
-                    ]
-                  },
-                  "fallback": ""
+                    },
+                    {
+                      "when": {
+                        "op": "not",
+                        "a": {
+                          "op": "and",
+                          "list": [
+                            {
+                              "op": "eq",
+                              "a": "{values.svCharSrc}",
+                              "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                            },
+                            {
+                              "op": "eq",
+                              "a": "{values.svChar}",
+                              "b": "มีพรีเซนเตอร์ไทย 1 คนในคลิป"
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "or",
+                                "list": [
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์จริง"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์ทำตัวเหมือนคน"
+                                  },
+                                  {
+                                    "op": "eq",
+                                    "a": "{values.svCast}",
+                                    "b": "สัตว์เลี้ยง + เจ้าของ"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "not",
+                              "a": {
+                                "op": "eq",
+                                "a": "{values.charLook}",
+                                "b": ""
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "value": {
+                        "op": "lookup",
+                        "table": "charVideoEN",
+                        "key": {
+                          "op": "concat",
+                          "parts": [
+                            "{values.svChar}|{values.svCharSrc}",
+                            {
+                              "op": "block",
+                              "sep": "",
+                              "parts": [
+                                {
+                                  "when": {
+                                    "op": "and",
+                                    "list": [
+                                      {
+                                        "op": "not",
+                                        "a": {
+                                          "op": "eq",
+                                          "a": "{values.svChar}",
+                                          "b": "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน"
+                                        }
+                                      },
+                                      {
+                                        "op": "gte",
+                                        "a": "{values.svPets}",
+                                        "b": 1
+                                      }
+                                    ]
+                                  },
+                                  "value": "|pets"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "fallback": ""
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -24580,7 +25474,7 @@
                   "card": [
                     {
                       "el": "row",
-                      "className": "items-center gap-3.5",
+                      "className": "items-center !gap-3.5",
                       "style": {
                         "flexWrap": "nowrap"
                       },
@@ -40121,6 +41015,42 @@
       "1": " Also the pet from the pet photo, exactly as photographed.",
       "2": " Also the 2 pets from the pet photos, each exactly as photographed.",
       "3": " Also the 3 pets from the pet photos, each exactly as photographed."
+    },
+    "charBoardLook": {
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "ห้ามมีคนในภาพทุกช่อง (มือสะอาดโผล่ได้เฉพาะช่องสาธิตที่บทระบุ)",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "ห้ามมีคนในภาพทุกช่อง (มือสะอาดโผล่ได้เฉพาะช่องสาธิตที่บทระบุ)",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "มีนาย/นางแบบไทย 1 คนตามบท — คนเดียวกัน ชุดเดียวกันทุกช่องของแผงนี้ หน้าตาเป็นมิตรดูจริงใจ ท่าทางธรรมชาติ สินค้าเด่นกว่าคนเสมอ",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "ใช้บุคคลจากภาพใบหน้าที่แนบมา (character reference) เป็นคนเดียวกันทุกช่อง — ล็อกหน้าตา ทรงผม สีผิว รูปหน้า 100% ห้ามเปลี่ยนเป็นคนอื่น ไม่ใช้ชุดในรูป ปรับได้เฉพาะท่าทาง/มุมกล้อง สินค้าเด่นกว่าคนเสมอ",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "ผู้แสดงในภาพตามบท แบบเดียวกันทุกช่อง สินค้าเด่นกว่าคนเสมอ",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "ผู้แสดงในภาพตามบท แบบเดียวกันทุกช่อง สินค้าเด่นกว่าคนเสมอ",
+      "เห็นแต่มือ ไม่เห็นหน้า|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "เห็นแต่มือ/แขนที่ถือหรือใช้สินค้า",
+      "เห็นแต่มือ ไม่เห็นหน้า|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "เห็นแต่มือ/แขนที่ถือหรือใช้สินค้า",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "ห้ามมีคนในภาพทุกช่อง (มือสะอาดโผล่ได้เฉพาะช่องสาธิตที่บทระบุ)",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "ห้ามมีคนในภาพทุกช่อง (มือสะอาดโผล่ได้เฉพาะช่องสาธิตที่บทระบุ)",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "มีนาย/นางแบบไทย 1 คนตามบท — คนเดียวกัน ชุดเดียวกันทุกช่องของแผงนี้ หน้าตาเป็นมิตรดูจริงใจ ท่าทางธรรมชาติ สินค้าเด่นกว่าคนเสมอ",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "ใช้บุคคลจากภาพใบหน้าที่แนบ เป็นคนเดียวกันทุกช่อง ล็อกหน้าตา ทรงผม สีผิว 100% ไม่ใช้ชุดในรูป ปรับได้แค่ท่าทาง/มุมกล้อง สินค้าเด่นกว่าคนเสมอ",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "ผู้แสดงในภาพตามบท แบบเดียวกันทุกช่อง สินค้าเด่นกว่าคนเสมอ",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "ผู้แสดงในภาพตามบท แบบเดียวกันทุกช่อง สินค้าเด่นกว่าคนเสมอ",
+      "เห็นแต่มือ ไม่เห็นหน้า|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "เห็นแต่มือ/แขนที่ถือหรือใช้สินค้า",
+      "เห็นแต่มือ ไม่เห็นหน้า|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "เห็นแต่มือ/แขนที่ถือหรือใช้สินค้า"
+    },
+    "charVideoENLook": {
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "No people in the video. The product is the only hero; clean natural hands may appear briefly only when a usage shot requires it.",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "No people in the video. The product is the only hero; clean natural hands may appear briefly only when a usage shot requires it.",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "MAIN CHARACTER: one attractive Thai-looking presenter (gender and age to suit the product and audience), friendly and natural, with eye contact, smiles and real hand use of the product; same person, same face and same outfit (one garment, colour, pattern) in every scene, product stays the focus.",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "CHARACTER CONSISTENCY (HIGHEST PRIORITY): the exact person from the attached face image in every shot (same face, hairstyle, hair colour, skin tone, body type, age, identity) — never another person or a changed gender, age or ethnicity; outfit as below, not the photo's; only pose, angle, expression change. Product stays the focus.",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "People: exactly as written in each scene, identical across every shot; the product stays the focus.",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "People: exactly as written in each scene, identical across every shot; the product stays the focus.",
+      "เห็นแต่มือ ไม่เห็นหน้า|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า": "Hands only: hands and forearms holding or using the product; never a face, head, shoulders or body; natural hands, correct fingers.",
+      "เห็นแต่มือ ไม่เห็นหน้า|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต": "Hands only: hands and forearms holding or using the product; never a face, head, shoulders or body; natural hands, correct fingers.",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "No people in the video. The product is the only hero; clean natural hands may appear briefly only when a usage shot requires it.",
+      "ไม่มีคนในคลิป — โฟกัสสินค้าล้วน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "No people in the video. The product is the only hero; clean natural hands may appear briefly only when a usage shot requires it.",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "MAIN CHARACTER: one attractive Thai-looking presenter (gender and age to suit the product and audience), friendly and natural, with eye contact, smiles and real hand use of the product; same person, same face and same outfit (one garment, colour, pattern) in every scene, product stays the focus.",
+      "มีพรีเซนเตอร์ไทย 1 คนในคลิป|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "CHARACTER CONSISTENCY (HIGHEST PRIORITY): the exact person from the attached face image in every shot (same face, hair, skin tone, body, age, identity; outfit as below, not the photo's), never another person; only pose, angle, expression change. Product stays the focus.",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "People: exactly as written in each scene, identical across every shot; the product stays the focus.",
+      "ให้ AI เลือกว่าจะเห็นผู้แสดงแค่ไหน|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "People: exactly as written in each scene, identical across every shot; the product stays the focus.",
+      "เห็นแต่มือ ไม่เห็นหน้า|AI เลือกนาย/นางแบบให้เหมาะกับสินค้า|pets": "Hands only: hands and forearms holding or using the product; never a face, head, shoulders or body; natural hands, correct fingers.",
+      "เห็นแต่มือ ไม่เห็นหน้า|ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต|pets": "Hands only: hands and forearms holding or using the product; never a face, head, shoulders or body; natural hands, correct fingers."
     }
   },
   "seed": {
