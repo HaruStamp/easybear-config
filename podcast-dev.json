@@ -2200,7 +2200,27 @@
           "sep": "",
           "parts": [
            {
-            "when": "item.hasProduct!=ไม่มี",
+            "when": {
+             "op": "and",
+             "list": [
+              {
+               "op": "not",
+               "a": {
+                "op": "eq",
+                "a": "{item.hasProduct}",
+                "b": "ไม่มี"
+               }
+              },
+              {
+               "op": "not",
+               "a": {
+                "op": "eq",
+                "a": "{item.useScript}",
+                "b": "1"
+               }
+              }
+             ]
+            },
             "value": {
              "op": "concat",
              "parts": [
@@ -2266,29 +2286,20 @@
          },
          "\n",
          {
-          "op": "lookup",
-          "table": "formatPlan",
-          "key": {
-           "op": "concat",
-           "parts": [
-            {
-             "op": "cond",
-             "when": {
-              "op": "eq",
-              "a": {
-               "op": "cond",
-               "when": {
-                "op": "eq",
-                "a": "{item.cast}",
-                "b": ""
-               },
-               "then": "{values.pdCast}",
-               "else": "{item.cast}"
-              },
-              "b": "solo"
-             },
-             "then": "solo",
-             "else": {
+          "op": "cond",
+          "when": {
+           "op": "eq",
+           "a": "{item.useScript}",
+           "b": "1"
+          },
+          "then": "",
+          "else": {
+           "op": "lookup",
+           "table": "formatPlan",
+           "key": {
+            "op": "concat",
+            "parts": [
+             {
               "op": "cond",
               "when": {
                "op": "eq",
@@ -2302,23 +2313,50 @@
                 "then": "{values.pdCast}",
                 "else": "{item.cast}"
                },
-               "b": "full"
+               "b": "solo"
               },
               "then": "solo",
-              "else": ""
-             }
-            },
-            "{item.format}"
-           ]
-          },
-          "fallback": ""
+              "else": {
+               "op": "cond",
+               "when": {
+                "op": "eq",
+                "a": {
+                 "op": "cond",
+                 "when": {
+                  "op": "eq",
+                  "a": "{item.cast}",
+                  "b": ""
+                 },
+                 "then": "{values.pdCast}",
+                 "else": "{item.cast}"
+                },
+                "b": "full"
+               },
+               "then": "solo",
+               "else": ""
+              }
+             },
+             "{item.format}"
+            ]
+           },
+           "fallback": ""
+          }
          },
          "\n",
          {
-          "op": "lookup",
-          "table": "genreProd",
-          "key": "{item.hasProduct}{item.format}",
-          "fallback": ""
+          "op": "cond",
+          "when": {
+           "op": "eq",
+           "a": "{item.useScript}",
+           "b": "1"
+          },
+          "then": "",
+          "else": {
+           "op": "lookup",
+           "table": "genreProd",
+           "key": "{item.hasProduct}{item.format}",
+           "fallback": ""
+          }
          },
          {
           "op": "block",
@@ -5170,6 +5208,16 @@
           ]
          }
         ]
+       }
+      ]
+     },
+     {
+      "op": "block",
+      "sep": "",
+      "parts": [
+       {
+        "when": "item.useScript=1",
+        "value": "\n\n🔴 ย้ำครั้งสุดท้าย (VC-5321 · โหมดใช้บทของผู้ใช้ — สำคัญกว่าทุกกฎข้างบนรวมถึงข้อมูลตอน): vo ทุกฉากต้องมาจากบทของผู้ใช้ระหว่าง <<< >>> เท่านั้น ตามระดับความเป๊ะที่ผู้ใช้เลือก · ห้ามแต่งบทใหม่ ห้ามเติมคำขาย จุดขาย ราคา โปรโมชั่น หรือคำชวนซื้อ/CTA ที่ไม่มีในบท · ไม่ต้องทำตามกฎฮุค ปมค้าง CTA และรูปแบบรายการ (บทของผู้ใช้คือเนื้อหาทั้งหมด) · สินค้า (ถ้ามี) แค่ปรากฏในภาพตามการวางสินค้าที่เลือก (เขียนลงคำอธิบายภาพ s*th/s*en) — พูดถึงสินค้าเฉพาะตอนที่บทพูดถึง · hook = ประโยคแรกของบทตรงตัว · caption/coverTitle/synopsis สรุปจากบท ห้ามใส่ราคาหรือคำชวนซื้อที่บทไม่มี\n"
        }
       ]
      }
