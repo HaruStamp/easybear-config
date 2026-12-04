@@ -24,13 +24,12 @@ TAIL = ('\n\n🔴 ย้ำครั้งสุดท้าย (' + MARK + ' ·
 NO_SCRIPT = {"op": "not", "a": {"op": "eq", "a": "{item.useScript}", "b": "1"}}
 
 
-def patch(path):
-    c = json.load(open(path))
+def apply(c):
     ops = c['ops']
     plan = next(o for o in ops if o['id'] == 'mnPlan') if isinstance(ops, list) else ops['mnPlan']
     si = plan['systemInstruction']['parts']
     if any(isinstance(p, dict) and MARK in json.dumps(p, ensure_ascii=False) for p in si):
-        print(path, 'มีแล้ว ข้าม'); return False
+        return False
     info = si[26]
     assert isinstance(info['parts'][0], str) and '★ ข้อมูลตอน' in info['parts'][0]
     body = info['parts'][1]['parts']
@@ -45,9 +44,17 @@ def patch(path):
     # 3. ย้ำท้ายสุด
     assert len(si) == 27
     si.append({"op": "block", "sep": "", "parts": [{"when": "item.useScript=1", "value": TAIL}]})
+    return True
+
+
+def patch(path):
+    c = json.load(open(path))
+    if not apply(c):
+        print(path, 'มีแล้ว ข้าม'); return False
     open(path, 'w').write(json.dumps(c, ensure_ascii=False, indent=1))
     print(path, 'แก้แล้ว'); return True
 
 
-for p in sys.argv[1:]:
-    patch(p)
+if __name__ == '__main__':
+    for p in sys.argv[1:]:
+        patch(p)
