@@ -15,8 +15,11 @@
 กติกา: ค่า/คีย์/ค่าเริ่มเดิมทุกตัว (ตัวขาย Omni 1.1 · dev ตามเดิม) ⇒ คำขอที่ค่าเริ่มเท่าเดิมทุกไบต์ (พิสูจน์ model-standard-proof.ts)
        · Omni 1.2 ไม่เป็นค่าเริ่มตัวขายจนพี่หมีกำหนดวัน · ไม่แตะราคาขาย/ข้อความขาย
        · Veo 3.1 Fast/Quality (Flow เลิก 5 ธ.ค.) ถอดจากตัวเลือก ค่าเก่าที่เซฟไว้แปลงเป็น Veo 3.1 - Lite ตอนส่ง (ท่า flowModelPatch)
+       · 9 ธ.ค. Google ถอด Omni 1.1 แล้ว (พี่หมี 9 ธ.ค. "ปิดตัวเลือก Omni 1.1 ออกจากระบบ เหลือแค่ Omni 1.2 กับ Veo 3.1 Lite")
+         ⇒ retire_omni11() ท้าย apply(): ถอดปุ่ม 1.1 · ค่าเริ่ม 1.2 · ค่าเก่าที่เซฟเป็น 1.1 ส่ง/คิดเครดิตเป็น 1.2
 
-ใช้:  python3 scripts/model-standard.py <app> <ไฟล์ config>   (แก้ในที่ · app = minimal|fashion|hardsell|showhow|podcast|petdance|parody)
+ใช้:  python3 scripts/model-standard.py <app> <ไฟล์ config>
+      python3 scripts/model-standard.py --retire11 <ไฟล์ config>   (config ที่มีบล็อกแล้ว · ถอด Omni 1.1 อย่างเดียว)   (แก้ในที่ · app = minimal|fashion|hardsell|showhow|podcast|petdance|parody)
       build-podcast/petdance/parody/fashion เรียก apply(app, c) ท้าย build (ต้นฉบับเดียว)
 """
 import copy, json, re, sys
@@ -439,9 +442,42 @@ def check(app, c):
     for bad in (VEO_FAST, VEO_Q): assert s.count(bad) == (2 if app == 'hardsell' else 0), (bad, s.count(bad))
 
 
+def retire_omni11(c):
+    """Google ถอด Omni 1.1 (9 ธ.ค.) · เงื่อนไข "เป็น 1.2 ไหม" → "เป็น Omni ไหม" (ค่าเซฟเก่า 1.1 = 1.2 · Veo ของ hardsell ยังแยก)"""
+    n = {'is12': 0, 'opt': 0, 'str': 0}
+    def w(o):
+        if isinstance(o, dict):
+            if o.get('op') == 'eq' and o.get('b') == V12:
+                o['op'], o['b'] = 'contains', 'Omni'; n['is12'] += 1
+            if isinstance(o.get('options'), list):
+                k = len(o['options'])
+                o['options'] = [x for x in o['options'] if not (isinstance(x, dict) and x.get('value') == V11)]
+                if len(o['options']) != k:
+                    n['opt'] += 1
+                    for kk in ('cols',):
+                        if isinstance(o.get(kk), int): o[kk] = min(o[kk], len(o['options']))
+                    if isinstance(o.get('mobile'), dict) and isinstance(o['mobile'].get('cols'), int):
+                        o['mobile']['cols'] = min(o['mobile']['cols'], len(o['options']))
+            for k, v in list(o.items()):
+                if isinstance(v, str):
+                    nv = v.replace(V11, V12).replace('Omni 1.1', 'Omni 1.2')
+                    if nv != v: o[k] = nv; n['str'] += 1
+                else: w(v)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                if isinstance(v, str):
+                    nv = v.replace(V11, V12).replace('Omni 1.1', 'Omni 1.2')
+                    if nv != v: o[i] = nv; n['str'] += 1
+                else: w(v)
+    w(c)
+    assert 'Omni 1.1' not in json.dumps(c, ensure_ascii=False)
+    return n
+
+
 def apply(app, c):
     before = {k: c['values'].get(k) for k in ('svModel', 'imageModel', 'svRes', 'videoModel')}
     n = RECIPES[app](c)
+    retire_omni11(c)
     check(app, c)
     after = {k: c['values'].get(k) for k in before}
     print(f'model-standard {app}: {n} · ค่าเริ่ม {before} → {after}')
@@ -452,7 +488,10 @@ if __name__ == '__main__':
     app, F = sys.argv[1], sys.argv[2]
     raw = open(F, encoding='utf-8').read()
     indent = 2 if raw.startswith('{\n  "') else 1
-    c = apply(app, json.loads(raw))
+    if app == '--retire11':
+        c = json.loads(raw); print('retire_omni11', F, retire_omni11(c), 'ค่าเริ่ม', {k: c['values'].get(k) for k in ('svModel', 'videoModel')})
+    else:
+        c = apply(app, json.loads(raw))
     out = json.dumps(c, ensure_ascii=False, indent=indent) + ('\n' if raw.endswith('\n') else '')
     open(F, 'w', encoding='utf-8').write(out)
     print('เขียน', F, len(out.encode('utf-8')))
