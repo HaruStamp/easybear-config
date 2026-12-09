@@ -25,7 +25,7 @@
 import copy, json, re, sys
 
 V11, V12 = 'Omni 1.1 Flash', 'Omni 1.2 Flash'
-PRO, NB21, LITE = '🍌 Nano Banana Pro', '🍌 Nano Banana 2.1', '🍌 Nano Banana 2 Lite'
+PRO, NB21, LITE = '🍌 Nano Banana 3', '🍌 Nano Banana 2.1', '🍌 Nano Banana 2 Lite'   # 9 ธ.ค. Google แทน Pro ด้วย NB3 (Pro เหลือเฉพาะ Ultra)
 IMG_ORDER = [PRO, NB21, LITE]
 VEO_LITE, VEO_LITE_LP, VEO_FAST, VEO_Q = 'Veo 3.1 - Lite', 'Veo 3.1 - Lite [Lower Priority]', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality'
 PRICE = {V11: {'720p': 15, '360p': 7}, V12: {'720p': 30, '360p': 10}}
@@ -131,7 +131,7 @@ def section(icon, label, body, when=None):
     return s
 
 
-IMG_OPTS = [{'value': PRO, 'label': 'Pro', 'desc': 'ดีสุด', 'icon': 'auto_awesome'},
+IMG_OPTS = [{'value': PRO, 'label': 'NB 3', 'desc': 'ดีสุด', 'icon': 'auto_awesome'},
             {'value': NB21, 'label': '2.1', 'desc': 'มาตรฐาน', 'icon': 'image'},
             {'value': LITE, 'label': '2 Lite', 'desc': 'ประหยัด', 'icon': 'bolt'}]
 VID_OPTS = [{'value': V11, 'label': 'Omni 1.1 Flash', 'desc': '15 เครดิต/10 วิ'},
@@ -156,7 +156,7 @@ def summary(vfield, eff360, sec, omni=None):
 
 def std_block(*, vfield='svModel', vid_opts=None, res_when=None, res_notes=(), eff360=None, sec='{values.svSec}', extra_summary=None, omni=None):
     eff360 = eff360 if eff360 is not None else D(IS360)
-    card = [section('image', 'โมเดลภาพ', [grid('imageModel', D(IMG_OPTS), 3), note(HINT_IMG)]),
+    card = [section('image', 'โมเดลภาพ', [grid('imageModel', D(IMG_OPTS), 3)]),
             section('movie', 'โมเดลวิดีโอ', [grid(vfield, D(vid_opts or VID_OPTS), 2)]),
             section('high_quality', 'ความละเอียด', [grid('svRes', D(RES_OPTS), 2)] + list(res_notes), when=res_when),
             summary(vfield, eff360, sec, omni)]
