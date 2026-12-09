@@ -470,6 +470,12 @@ def retire_omni11(c):
                     if nv != v: o[i] = nv; n['str'] += 1
                 else: w(v)
     w(c)
+    # hardsell: op วิดีโอส่ง {values.videoModel} ตรง ⇒ ค่าเซฟเก่า 1.1 ต้องแปลงเป็น 1.2 ตอนส่ง (ห่อครั้งเดียว · เทียบด้วย contains กันสตริง 1.1 ในไฟล์)
+    old11 = AND({'op': 'contains', 'a': '{values.videoModel}', 'b': 'Omni'}, {'op': 'contains', 'a': '{values.videoModel}', 'b': '1.1'})
+    for o in video_ops(c):
+        m = o.get('model')
+        if '{values.videoModel}' in json.dumps(m) and not (isinstance(m, dict) and m.get('when') == old11):
+            o['model'] = cond(D(old11), V12, m); n['wrap11'] = n.get('wrap11', 0) + 1
     assert 'Omni 1.1' not in json.dumps(c, ensure_ascii=False)
     return n
 
