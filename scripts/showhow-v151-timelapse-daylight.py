@@ -54,7 +54,7 @@ def find_timelapse_cond(node):
 def patch_op(op, k):
     tl = find_timelapse_cond(op["prompt"])
     assert tl, f"{op['id']}: ไม่พบเงื่อนไขไทม์แลปส์"
-    hits = {"light": 0, "lock": 0, "cont": 0}
+    hits = {"light": 0, "lock": 0, "cont": 0, "sheet": 0}
 
     def cond(then, other):
         return {"op": "cond", "when": tl, "then": then, "else": other}
@@ -72,6 +72,9 @@ def patch_op(op, k):
             if node.startswith("CONTINUATION — part ") and "same room, light, objects" in node:
                 hits["cont"] += 1
                 return cond(node.replace("same room, light, objects", "same room, objects"), node)
+            if k == 1 and "room, fixtures, light; others" in node:  # ช่วง 2+ ไม่แนบบอร์ดในโหมดนี้อยู่แล้ว
+                hits["sheet"] += 1
+                return cond(node.replace("room, fixtures, light; others", "room, fixtures; others"), node)
             return node
         if isinstance(node, list):
             return [walk(x) for x in node]
@@ -80,7 +83,7 @@ def patch_op(op, k):
         return node
 
     op["prompt"] = walk(op["prompt"])
-    want = {"light": 1, "lock": 1, "cont": 0 if k == 1 else 1}
+    want = {"light": 1, "lock": 1, "cont": 0 if k == 1 else 1, "sheet": 1 if k == 1 else 0}
     assert hits == want, f"{op['id']}: เจอ {hits} คาด {want}"
 
 
