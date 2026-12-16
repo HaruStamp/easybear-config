@@ -5,7 +5,7 @@
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC, DST = os.path.join(ROOT, 'minimal-dev.json'), os.path.join(ROOT, 'beauty-dev.json')
+SRC, DST = os.path.join(ROOT, 'minimal-public.json'), os.path.join(ROOT, 'beauty-dev.json')
 if os.path.exists(DST) and '--force' not in sys.argv:
     sys.exit('beauty-dev.json มีอยู่แล้ว — ใส่ --force ถ้าตั้งใจทับ')
 
