@@ -20237,6 +20237,65 @@
                "el": "run-button",
                "icon": "bolt",
                "variant": "solid",
+               "label": "เริ่มแบบออโต้ — ผลิตรวดเดียวจบ",
+               "when": {
+                "op": "and",
+                "list": [
+                 {
+                  "op": "not",
+                  "a": {
+                   "op": "or",
+                   "list": [
+                    {
+                     "op": "eq",
+                     "a": "{values.__runState}",
+                     "b": "running"
+                    },
+                    {
+                     "op": "eq",
+                     "a": "{values.__runState}",
+                     "b": "cooldown"
+                    },
+                    {
+                     "op": "eq",
+                     "a": "{values.__runState}",
+                     "b": "retrying"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "op": "eq",
+                  "a": {
+                   "op": "count",
+                   "from": "tasks"
+                  },
+                  "b": 0
+                 },
+                 {
+                  "op": "eq",
+                  "a": "{values.mode}",
+                  "b": "auto"
+                 }
+                ]
+               },
+               "className": "justify-center !h-14 @[420px]:!h-12 !rounded-xl !text-[16px] @[420px]:!text-[15px] font-bold !bg-gradient-to-b !from-[#ec4899] !to-[#db2777] transition-all hover:-translate-y-0.5 active:translate-y-0 !text-white px-4 shrink-0 whitespace-nowrap w-full",
+               "disabledWhen": {
+                "op": "eq",
+                "a": {
+                 "op": "count",
+                 "from": "products",
+                 "where": "enabled=true"
+                },
+                "b": 0
+               },
+               "reason": "เพิ่ม/ติ๊กใช้งานอย่างน้อย 1 งานก่อน",
+               "__startOnRun": true
+              },
+              {
+               "el": "run-button",
+               "icon": "bolt",
+               "variant": "solid",
                "label": {
                 "op": "concat",
                 "parts": [

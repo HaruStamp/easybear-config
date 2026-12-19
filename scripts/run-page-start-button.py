@@ -53,7 +53,17 @@ def patch(path):
     nb["reason"] = start[0].get("reason")
     nb["__startOnRun"] = True
     lst.insert(lst.index(src), nb)
-    json.dump(d, open(path, "w"), ensure_ascii=False)
+    # คงรูปแบบไฟล์เดิม: บรรทัดเดียว หรือ indent ตามบรรทัดที่ 2 + บรรทัดว่างท้ายเดิม
+    raw = open(path).read()
+    lines = raw.split("\n")
+    if len(lines) > 2:
+        indent = len(lines[1]) - len(lines[1].lstrip(" "))
+        out = json.dumps(d, ensure_ascii=False, indent=indent)
+    else:
+        out = json.dumps(d, ensure_ascii=False)
+    if raw.endswith("\n"):
+        out += "\n"
+    open(path, "w").write(out)
     print(f"{path}: เพิ่มปุ่มเริ่มหน้า 2 แล้ว")
 
 
