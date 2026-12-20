@@ -30,9 +30,9 @@ TAIL = ('\n\n🔴 โหมดเล่าข่าว (สำคัญกว่
         '8. caption สรุปข่าว 1-2 ประโยค ไม่ต้องเขียนที่มาหรือคำว่าสร้างด้วย AI (ระบบต่อท้ายให้เอง)\n')
 DATA = {"op": "block", "sep": "", "parts": [{"when": IS, "value": {"op": "concat", "parts": [
     TAIL, "แหล่งที่มา: {item.newsSrc}\n<<<ข่าว\n", {"op": "clamp", "value": "{item.newsText}", "max": MAX_CHARS}, "\nข่าว>>>\n"]}}]}
-SCREEN = ('\n\nON-SCREEN TEXT: every shot, including B-roll, shows exactly two fixed Thai overlays, same wording, size and position throughout: '
-          '(1) lower-third news bar, solid dark blue, bold white text "{item.coverTitle}"; '
-          '(2) small white tag top-right "สร้างด้วย AI". Accurate Thai glyphs, no other text.')
+SCREEN = ('\n\nON-SCREEN TEXT: every shot, including B-roll, shows exactly two fixed Thai overlays, same wording, size, color and position from first to last frame: '
+          '(1) ONE lower-third news bar, solid dark blue, bold white text "{item.coverTitle}", written once only — never a second bar, stacked copy or repeated line, no animation; '
+          '(2) ONE small tag top-right: opaque pure white rectangle, black text "สร้างด้วย AI", never dark or transparent. Accurate Thai glyphs, no other text.')
 
 
 def walk(o, fn):
