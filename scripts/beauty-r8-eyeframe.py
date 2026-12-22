@@ -9,13 +9,9 @@
 import json, sys
 EYE_OLD = ('FRAMING: extreme macro of ONE EYE and BROW only, from the brow down to the cheekbone; the product at the lashes or brow. '
            'The nose tip, lips and mouth are OUT of frame (cut at the cheekbone); no full face; soft pastel blur.')
-EYE_V1 = ('FRAMING: move much closer than the storyboard panel: one eye alone spans about two thirds of the frame width, at mid-height, its brow in the upper third. '
+EYE_NEW = ('FRAMING: move much closer than the storyboard panel: one eye alone spans about two thirds of the frame width, at mid-height, its brow in the upper third. '
            'Below the eye there is only upper-cheek skin, and the product is held there, tilted, in front of the cheek. '
            'The bottom edge cuts above the nose tip: no nostril, lips or mouth; no full face; soft pastel blur.')
-# รอบสอง: โมเดลไม่ซูมตามสั่ง (ตากว้าง ~46%) ปากยังโผล่เสี้ยวล่าง 2/2 ⇒ เลื่อนตาลงต่ำกว่ากลางภาพ ปากหลุดขอบล่างเอง
-EYE_NEW = ('FRAMING: closer than the storyboard panel and tilted up: ONE eye sits in the LOWER half of the frame, its brow at mid-height, smooth forehead skin above. '
-           'Only a narrow strip of upper cheek shows under the eye; the bottom edge cuts across that upper cheek, so no nostril, lips or mouth. '
-           'The product is held upright beside the eye. No full face; soft pastel blur.')
 LOCK_OLD = 'same colour, shape, label and lettering; never redraw it.'
 LOCK_NEW = LOCK_OLD + ' If a photo also shows its box, copy lettering only from the item itself, never from the box; the photos win over the storyboard.'
 # คำสั่งบอร์ดเกือบเต็มเพดาน 3900 ⇒ ย่อของเดิม (ความหมายเดิม) เพื่อให้กฎกล่องเข้าได้
@@ -41,11 +37,8 @@ for p in sys.argv[1:]:
     raw = open(p, encoding='utf-8').read(); c = json.loads(raw); ops = {o['id']: o for o in c['ops']}
     assert json.dumps(c, ensure_ascii=False) == raw.rstrip('\n'), 'รูปแบบไฟล์ไม่ตรง'
     if EYE_NEW in raw: print('ทำไปแล้ว'); continue
-    f = ops['btFrame']
-    if EYE_V1 in raw: f['prompt'] = sub(f['prompt'], EYE_V1, EYE_NEW, 1)
-    else:
-        f['prompt'] = sub(sub(f['prompt'], EYE_OLD, EYE_NEW, 1), LOCK_OLD, LOCK_NEW, 1)
-        for b in ('btBoard', 'btBoard2', 'btBoard3'):
-            for old, new in B_SUBS: ops[b]['prompt'] = sub(ops[b]['prompt'], old, new, 2)
+    f = ops['btFrame']; f['prompt'] = sub(sub(f['prompt'], EYE_OLD, EYE_NEW, 1), LOCK_OLD, LOCK_NEW, 1)
+    for b in ('btBoard', 'btBoard2', 'btBoard3'):
+        for old, new in B_SUBS: ops[b]['prompt'] = sub(ops[b]['prompt'], old, new, 2)
     open(p, 'w', encoding='utf-8').write(json.dumps(c, ensure_ascii=False) + ('\n' if raw.endswith('\n') else ''))
     print(p, 'แก้แล้ว')
