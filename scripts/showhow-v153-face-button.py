@@ -46,7 +46,7 @@ def main(path):
     btn = {"el": "button", "action": "setField", "to": "people", "value": FULL, "label": LABEL,
            "icon": "add_photo_alternate", "variant": "ghost",
            "when": {"op": "not", "a": IS_FULL},
-           "className": "w-full justify-center !min-h-[44px] !rounded-xl font-bold"}
+           "className": "w-full justify-center !min-h-[44px] !rounded-xl font-bold border border-[var(--ev-border)] !bg-[var(--ev-surface)] !text-[var(--ev-accent)]"}
     card[p + 1:p + 1] = [btn] + trio
     use = trio[1]["options"][1]
     assert use["label"] == "ใช้รูปตัวละคร"
