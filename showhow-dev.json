@@ -59785,6 +59785,316 @@
                ]
               },
               {
+               "el": "button",
+               "action": "setField",
+               "to": "people",
+               "value": "คนเดียวเต็มตัว",
+               "label": "แนบรูปหน้าตัวละคร",
+               "icon": "add_photo_alternate",
+               "variant": "ghost",
+               "when": {
+                "op": "not",
+                "a": {
+                 "op": "eq",
+                 "a": "{item.people}",
+                 "b": "คนเดียวเต็มตัว"
+                }
+               },
+               "className": "w-full justify-center !min-h-[44px] !rounded-xl font-bold"
+              },
+              {
+               "el": "text",
+               "value": "ตัวละคร",
+               "className": "!text-[13px] @[640px]:!text-[12.5px] opacity-60 px-0.5 mt-1",
+               "when": {
+                "op": "eq",
+                "a": "{item.people}",
+                "b": "คนเดียวเต็มตัว"
+               }
+              },
+              {
+               "el": "grid-select",
+               "field": "peopleSrc",
+               "cols": 2,
+               "contained": true,
+               "options": [
+                {
+                 "value": "",
+                 "label": "สุ่มตัวละคร",
+                 "desc": "หมีสร้างผู้แสดงให้เหมาะกับงาน",
+                 "icon": "shuffle"
+                },
+                {
+                 "value": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต",
+                 "label": "ใช้รูปตัวละคร",
+                 "desc": "แนบรูปหน้า 1 รูป · หน้าเดิมทุกช็อต",
+                 "icon": "face"
+                }
+               ],
+               "className": "!min-h-[44px] @[420px]:!min-h-0",
+               "when": {
+                "op": "eq",
+                "a": "{item.people}",
+                "b": "คนเดียวเต็มตัว"
+               }
+              },
+              {
+               "el": "box",
+               "className": "flex flex-col gap-2 rounded-2xl border border-[var(--ev-border)] p-3 mt-1",
+               "card": [
+                {
+                 "el": "box",
+                 "className": "flex flex-col gap-1.5 mb-1",
+                 "card": [
+                  {
+                   "el": "row",
+                   "className": "!gap-1.5 !flex-nowrap items-center",
+                   "card": [
+                    {
+                     "el": "icon",
+                     "icon": "add_photo_alternate",
+                     "textSize": "text-[17px]",
+                     "className": "!text-[var(--ev-accent)] leading-none flex items-center justify-center shrink-0"
+                    },
+                    {
+                     "el": "text",
+                     "value": "รูปใบหน้า 1 รูป",
+                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
+                    }
+                   ]
+                  },
+                  {
+                   "el": "text",
+                   "value": "หน้าตรง เห็นใบหน้าชัด — ล็อกหน้าเป็นคนเดิมทุกช็อต ทุกคลิป",
+                   "className": "!text-[13px] @[640px]:!text-[12.5px] opacity-50 px-0.5 leading-snug"
+                  },
+                  {
+                   "el": "repeat",
+                   "coll": "characters",
+                   "card": [
+                    {
+                     "el": "box",
+                     "className": "flex flex-row flex-wrap gap-2.5 mt-0.5",
+                     "card": [
+                      {
+                       "el": "box",
+                       "className": "shrink-0",
+                       "card": [
+                        {
+                         "el": "box",
+                         "className": "relative w-[124px] shrink-0",
+                         "when": "item.slots.face!=",
+                         "card": [
+                          {
+                           "el": "media-slot",
+                           "src": "{item.slots.face}",
+                           "aspect": "1:1",
+                           "style": {
+                            "borderRadius": "16px"
+                           },
+                           "className": "ring-1 ring-[var(--ev-border)]"
+                          },
+                          {
+                           "el": "button",
+                           "action": "hook",
+                           "fn": "clearSlot",
+                           "to": "face",
+                           "label": "",
+                           "icon": "close",
+                           "variant": "ghost",
+                           "className": "!absolute !top-1.5 !right-1.5 z-10 justify-center !gap-0 !w-11 !h-11 @[640px]:!w-8 @[640px]:!h-8 !rounded-full !px-0 !aspect-square !bg-white/95 !text-red-500 !border-0 !min-h-0 !shrink-0"
+                          }
+                         ]
+                        },
+                        {
+                         "el": "box",
+                         "className": "w-[124px] aspect-square shrink-0 rounded-2xl border-2 border-dashed border-[var(--ev-border)] bg-black/40 flex flex-col gap-1.5 p-1.5 justify-center",
+                         "when": "item.slots.face=",
+                         "card": [
+                          {
+                           "el": "upload",
+                           "label": "",
+                           "placeholder": "อัพโหลด",
+                           "icon": "upload",
+                           "into": "face",
+                           "resize": {
+                            "maxPx": 512,
+                            "quality": 0.8
+                           },
+                           "className": "w-full justify-center !h-[42px] !rounded-xl !border-0 font-black !text-[15px] @[640px]:!text-[14px] uppercase !bg-[var(--ev-text)] !text-[var(--ev-bg)] whitespace-nowrap !px-2 !gap-1"
+                          },
+                          {
+                           "el": "pick-button",
+                           "label": "เลือกภาพ",
+                           "icon": "photo_library",
+                           "filter": "image",
+                           "into": "face",
+                           "resize": {
+                            "maxPx": 512,
+                            "quality": 0.8
+                           },
+                           "className": "w-full justify-center !h-[42px] !rounded-xl !border-0 font-black !text-[15px] @[640px]:!text-[14px] uppercase !bg-white !text-[#17253a] whitespace-nowrap !px-2 !gap-1"
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "when": {
+                  "op": "eq",
+                  "a": "{item.peopleSrc}",
+                  "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                 }
+                },
+                {
+                 "el": "text",
+                 "value": "บอกใบ้เพิ่มได้ (ไม่บังคับ)",
+                 "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5",
+                 "when": {
+                  "op": "not",
+                  "a": {
+                   "op": "eq",
+                   "a": "{item.peopleSrc}",
+                   "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                  }
+                 }
+                },
+                {
+                 "el": "box",
+                 "className": "grid grid-cols-1 @[720px]:grid-cols-2 gap-3",
+                 "card": [
+                  {
+                   "el": "box",
+                   "className": "flex flex-col gap-1.5",
+                   "card": [
+                    {
+                     "el": "text",
+                     "value": "ชื่อเล่นคนในคลิป",
+                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
+                    },
+                    {
+                     "el": "input",
+                     "field": "charName",
+                     "placeholder": "ว่าง = ไม่ระบุ",
+                     "className": "!text-[16px] @[640px]:!text-[15px] !rounded-xl !px-3.5 !py-3 @[640px]:!py-2.5 border-[var(--ev-border)] !min-h-[48px] @[420px]:!min-h-0"
+                    }
+                   ]
+                  },
+                  {
+                   "el": "box",
+                   "className": "flex flex-col gap-1.5",
+                   "card": [
+                    {
+                     "el": "text",
+                     "value": "ลุค / สไตล์การแต่งตัว",
+                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
+                    },
+                    {
+                     "el": "input",
+                     "field": "charLook",
+                     "placeholder": "เช่น แต่งตัวสบาย ๆ เสื้อยืดโทนเอิร์ธ",
+                     "className": "!text-[16px] @[640px]:!text-[15px] !rounded-xl !px-3.5 !py-3 @[640px]:!py-2.5 border-[var(--ev-border)] !min-h-[48px] @[420px]:!min-h-0"
+                    }
+                   ]
+                  },
+                  {
+                   "el": "box",
+                   "className": "flex flex-col gap-1.5",
+                   "card": [
+                    {
+                     "el": "text",
+                     "value": "เพศ",
+                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
+                    },
+                    {
+                     "el": "dropdown",
+                     "field": "charGender",
+                     "placeholder": "ให้ AI เลือก",
+                     "options": [
+                      {
+                       "value": "",
+                       "label": "ให้ AI เลือก",
+                       "icon": "auto_fix_high"
+                      },
+                      {
+                       "value": "หญิง",
+                       "label": "หญิง"
+                      },
+                      {
+                       "value": "ชาย",
+                       "label": "ชาย"
+                      }
+                     ],
+                     "className": "!min-h-[48px] @[420px]:!min-h-0"
+                    }
+                   ],
+                   "when": {
+                    "op": "not",
+                    "a": {
+                     "op": "eq",
+                     "a": "{item.peopleSrc}",
+                     "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                    }
+                   }
+                  },
+                  {
+                   "el": "box",
+                   "className": "flex flex-col gap-1.5",
+                   "card": [
+                    {
+                     "el": "text",
+                     "value": "ช่วงวัย",
+                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
+                    },
+                    {
+                     "el": "dropdown",
+                     "field": "charAge",
+                     "placeholder": "ให้ AI เลือก",
+                     "options": [
+                      {
+                       "value": "",
+                       "label": "ให้ AI เลือก",
+                       "icon": "auto_fix_high"
+                      },
+                      {
+                       "value": "วัยรุ่น",
+                       "label": "วัยรุ่น"
+                      },
+                      {
+                       "value": "วัยทำงานตอนต้น",
+                       "label": "วัยทำงานตอนต้น"
+                      },
+                      {
+                       "value": "วัยผู้ใหญ่",
+                       "label": "วัยผู้ใหญ่"
+                      }
+                     ],
+                     "className": "!min-h-[48px] @[420px]:!min-h-0"
+                    }
+                   ],
+                   "when": {
+                    "op": "not",
+                    "a": {
+                     "op": "eq",
+                     "a": "{item.peopleSrc}",
+                     "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
+                    }
+                   }
+                  }
+                 ]
+                }
+               ],
+               "when": {
+                "op": "eq",
+                "a": "{item.people}",
+                "b": "คนเดียวเต็มตัว"
+               }
+              },
+              {
                "el": "text",
                "value": "ผู้แสดงเป็นอะไร",
                "when": {
@@ -60066,298 +60376,6 @@
                 }
                },
                "icon": "warning"
-              },
-              {
-               "el": "text",
-               "value": "ตัวละคร",
-               "className": "!text-[13px] @[640px]:!text-[12.5px] opacity-60 px-0.5 mt-1",
-               "when": {
-                "op": "eq",
-                "a": "{item.people}",
-                "b": "คนเดียวเต็มตัว"
-               }
-              },
-              {
-               "el": "grid-select",
-               "field": "peopleSrc",
-               "cols": 2,
-               "contained": true,
-               "options": [
-                {
-                 "value": "",
-                 "label": "สุ่มตัวละคร",
-                 "desc": "หมีสร้างผู้แสดงให้เหมาะกับงาน",
-                 "icon": "shuffle"
-                },
-                {
-                 "value": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต",
-                 "label": "ใช้รูปตัวละคร",
-                 "desc": "ล็อกหน้าจากรูปที่แนบ — ตัวเดิมทุกช็อต",
-                 "icon": "face"
-                }
-               ],
-               "className": "!min-h-[44px] @[420px]:!min-h-0",
-               "when": {
-                "op": "eq",
-                "a": "{item.people}",
-                "b": "คนเดียวเต็มตัว"
-               }
-              },
-              {
-               "el": "box",
-               "className": "flex flex-col gap-2 rounded-2xl border border-[var(--ev-border)] p-3 mt-1",
-               "card": [
-                {
-                 "el": "box",
-                 "className": "flex flex-col gap-1.5 mb-1",
-                 "card": [
-                  {
-                   "el": "row",
-                   "className": "!gap-1.5 !flex-nowrap items-center",
-                   "card": [
-                    {
-                     "el": "icon",
-                     "icon": "add_photo_alternate",
-                     "textSize": "text-[17px]",
-                     "className": "!text-[var(--ev-accent)] leading-none flex items-center justify-center shrink-0"
-                    },
-                    {
-                     "el": "text",
-                     "value": "รูปใบหน้า 1 รูป",
-                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
-                    }
-                   ]
-                  },
-                  {
-                   "el": "text",
-                   "value": "หน้าตรง เห็นใบหน้าชัด — ล็อกหน้าเป็นคนเดิมทุกช็อต ทุกคลิป",
-                   "className": "!text-[13px] @[640px]:!text-[12.5px] opacity-50 px-0.5 leading-snug"
-                  },
-                  {
-                   "el": "repeat",
-                   "coll": "characters",
-                   "card": [
-                    {
-                     "el": "box",
-                     "className": "flex flex-row flex-wrap gap-2.5 mt-0.5",
-                     "card": [
-                      {
-                       "el": "box",
-                       "className": "shrink-0",
-                       "card": [
-                        {
-                         "el": "box",
-                         "className": "relative w-[124px] shrink-0",
-                         "when": "item.slots.face!=",
-                         "card": [
-                          {
-                           "el": "media-slot",
-                           "src": "{item.slots.face}",
-                           "aspect": "1:1",
-                           "style": {
-                            "borderRadius": "16px"
-                           },
-                           "className": "ring-1 ring-[var(--ev-border)]"
-                          },
-                          {
-                           "el": "button",
-                           "action": "hook",
-                           "fn": "clearSlot",
-                           "to": "face",
-                           "label": "",
-                           "icon": "close",
-                           "variant": "ghost",
-                           "className": "!absolute !top-1.5 !right-1.5 z-10 justify-center !gap-0 !w-11 !h-11 @[640px]:!w-8 @[640px]:!h-8 !rounded-full !px-0 !aspect-square !bg-white/95 !text-red-500 !border-0 !min-h-0 !shrink-0"
-                          }
-                         ]
-                        },
-                        {
-                         "el": "box",
-                         "className": "w-[124px] aspect-square shrink-0 rounded-2xl border-2 border-dashed border-[var(--ev-border)] bg-black/40 flex flex-col gap-1.5 p-1.5 justify-center",
-                         "when": "item.slots.face=",
-                         "card": [
-                          {
-                           "el": "upload",
-                           "label": "",
-                           "placeholder": "อัพโหลด",
-                           "icon": "upload",
-                           "into": "face",
-                           "resize": {
-                            "maxPx": 512,
-                            "quality": 0.8
-                           },
-                           "className": "w-full justify-center !h-[42px] !rounded-xl !border-0 font-black !text-[15px] @[640px]:!text-[14px] uppercase !bg-[var(--ev-text)] !text-[var(--ev-bg)] whitespace-nowrap !px-2 !gap-1"
-                          },
-                          {
-                           "el": "pick-button",
-                           "label": "เลือกภาพ",
-                           "icon": "photo_library",
-                           "filter": "image",
-                           "into": "face",
-                           "resize": {
-                            "maxPx": 512,
-                            "quality": 0.8
-                           },
-                           "className": "w-full justify-center !h-[42px] !rounded-xl !border-0 font-black !text-[15px] @[640px]:!text-[14px] uppercase !bg-white !text-[#17253a] whitespace-nowrap !px-2 !gap-1"
-                          }
-                         ]
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "when": {
-                  "op": "eq",
-                  "a": "{item.peopleSrc}",
-                  "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
-                 }
-                },
-                {
-                 "el": "text",
-                 "value": "บอกใบ้เพิ่มได้ (ไม่บังคับ)",
-                 "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5",
-                 "when": {
-                  "op": "not",
-                  "a": {
-                   "op": "eq",
-                   "a": "{item.peopleSrc}",
-                   "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
-                  }
-                 }
-                },
-                {
-                 "el": "box",
-                 "className": "grid grid-cols-1 @[720px]:grid-cols-2 gap-3",
-                 "card": [
-                  {
-                   "el": "box",
-                   "className": "flex flex-col gap-1.5",
-                   "card": [
-                    {
-                     "el": "text",
-                     "value": "ชื่อเล่นคนในคลิป",
-                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
-                    },
-                    {
-                     "el": "input",
-                     "field": "charName",
-                     "placeholder": "ว่าง = ไม่ระบุ",
-                     "className": "!text-[16px] @[640px]:!text-[15px] !rounded-xl !px-3.5 !py-3 @[640px]:!py-2.5 border-[var(--ev-border)] !min-h-[48px] @[420px]:!min-h-0"
-                    }
-                   ]
-                  },
-                  {
-                   "el": "box",
-                   "className": "flex flex-col gap-1.5",
-                   "card": [
-                    {
-                     "el": "text",
-                     "value": "ลุค / สไตล์การแต่งตัว",
-                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
-                    },
-                    {
-                     "el": "input",
-                     "field": "charLook",
-                     "placeholder": "เช่น แต่งตัวสบาย ๆ เสื้อยืดโทนเอิร์ธ",
-                     "className": "!text-[16px] @[640px]:!text-[15px] !rounded-xl !px-3.5 !py-3 @[640px]:!py-2.5 border-[var(--ev-border)] !min-h-[48px] @[420px]:!min-h-0"
-                    }
-                   ]
-                  },
-                  {
-                   "el": "box",
-                   "className": "flex flex-col gap-1.5",
-                   "card": [
-                    {
-                     "el": "text",
-                     "value": "เพศ",
-                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
-                    },
-                    {
-                     "el": "dropdown",
-                     "field": "charGender",
-                     "placeholder": "ให้ AI เลือก",
-                     "options": [
-                      {
-                       "value": "",
-                       "label": "ให้ AI เลือก",
-                       "icon": "auto_fix_high"
-                      },
-                      {
-                       "value": "หญิง",
-                       "label": "หญิง"
-                      },
-                      {
-                       "value": "ชาย",
-                       "label": "ชาย"
-                      }
-                     ],
-                     "className": "!min-h-[48px] @[420px]:!min-h-0"
-                    }
-                   ],
-                   "when": {
-                    "op": "not",
-                    "a": {
-                     "op": "eq",
-                     "a": "{item.peopleSrc}",
-                     "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
-                    }
-                   }
-                  },
-                  {
-                   "el": "box",
-                   "className": "flex flex-col gap-1.5",
-                   "card": [
-                    {
-                     "el": "text",
-                     "value": "ช่วงวัย",
-                     "className": "!text-[13px] @[640px]:!text-[12.5px] font-bold opacity-70 px-0.5"
-                    },
-                    {
-                     "el": "dropdown",
-                     "field": "charAge",
-                     "placeholder": "ให้ AI เลือก",
-                     "options": [
-                      {
-                       "value": "",
-                       "label": "ให้ AI เลือก",
-                       "icon": "auto_fix_high"
-                      },
-                      {
-                       "value": "วัยรุ่น",
-                       "label": "วัยรุ่น"
-                      },
-                      {
-                       "value": "วัยทำงานตอนต้น",
-                       "label": "วัยทำงานตอนต้น"
-                      },
-                      {
-                       "value": "วัยผู้ใหญ่",
-                       "label": "วัยผู้ใหญ่"
-                      }
-                     ],
-                     "className": "!min-h-[48px] @[420px]:!min-h-0"
-                    }
-                   ],
-                   "when": {
-                    "op": "not",
-                    "a": {
-                     "op": "eq",
-                     "a": "{item.peopleSrc}",
-                     "b": "ใช้รูปใบหน้าที่แนบ — ล็อกหน้าเป็นคนเดิมทุกช็อต"
-                    }
-                   }
-                  }
-                 ]
-                }
-               ],
-               "when": {
-                "op": "eq",
-                "a": "{item.people}",
-                "b": "คนเดียวเต็มตัว"
-               }
               }
              ]
             },
