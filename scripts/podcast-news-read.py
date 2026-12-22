@@ -34,7 +34,10 @@ DATA = {"op": "block", "sep": "", "parts": [{"when": IS, "value": {"op": "concat
     TAIL, "แหล่งที่มา: {item.newsSrc}\n<<<ข่าว\n", {"op": "clamp", "value": "{item.newsText}", "max": MAX_CHARS}, "\nข่าว>>>\n"]}}]}
 SCREEN = ('\n\nON-SCREEN TEXT: every shot, including B-roll, shows exactly two fixed Thai overlays, same wording, size, color and position from first to last frame: '
           '(1) ONE lower-third news bar, solid dark blue, bold white text "{item.coverTitle}", written once only — never a second bar, stacked copy or repeated line, no animation; '
-          '(2) ONE small tag top-right: opaque pure white rectangle, black text "สร้างด้วย AI", never dark or transparent. Accurate Thai glyphs, no other text.')
+          '(2) ONE small tag top-right: opaque pure white rectangle, black text "สร้างด้วย AI", never dark or transparent. Both stay on screen through every cut, including each cut back to the HOST and the medium shot of the HOST. Accurate Thai glyphs, no other text.')
+# วิดีโอช่วงที่เปิดด้วยภาพประกอบมืด ผนังห้องข่าวเพี้ยนเป็นน้ำเงินเข้ม ทั้งที่ภาพต้นแบบถูก (ข่าว 2-3 · 21-22 ธ.ค.) ⇒ ล็อกสี/แสงผนังกับภาพต้นแบบ
+STUDIO = {"op": "block", "sep": "", "parts": [{"when": {"op": "not", "a": {"op": "eq", "a": "{item.slots.master}", "b": ""}}, "value":
+          '\nSTUDIO COLOR LOCK: in every HOST shot the back wall has the same color, brightness and light as image 1, also right after dark B-roll; never darker, no new panels or light strips.'}]}
 
 
 def walk(o, fn):
@@ -113,7 +116,7 @@ def apply(c):
         ps = ops[f'mnVideo{k}']['prompt']['else']['parts']
         at = [i for i, p in enumerate(ps) if isinstance(p, dict) and p.get('op') == 'block' and 'ON-SCREEN TEXT: exactly ONE' in json.dumps(p, ensure_ascii=False)]
         assert len(at) == 1, (k, at)
-        ps[at[0]] = {"op": "cond", "when": IS, "then": SCREEN, "else": ps[at[0]]}
+        ps[at[0]] = {"op": "cond", "when": IS, "then": {"op": "concat", "parts": [SCREEN, copy.deepcopy(STUDIO)]}, "else": ps[at[0]]}
     # 7. ไม่แนบหน้าคนจริง
     n = sum(guard_face(o) for i, o in ops.items() if i in ('mnPlan', 'pdMaster', 'pdCast', 'pdCover') or i.startswith(('mnBoard', 'mnVideo')))
     assert n, 'ไม่พบเงื่อนไขรูปใบหน้า'
