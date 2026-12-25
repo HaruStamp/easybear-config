@@ -128,6 +128,37 @@ def main(p):
         elif isinstance(o, list):
             for v in o: lab(v)
     lab(c['phases']); assert n.get('label', 0) >= 1
+    # --- บทเก่าค้าง: คิดบทตอนโคลสอัพ/เต็มหน้า แล้วสลับมาเห็นแค่มือ = ฉากเดิมยังสั่งโคลสอัพปาก (ทีมเจอกับลิป 25 ธ.ค.)
+    FACE = [' lips ', ' lips,', ' lips.', ' lip ', ' lip,', ' mouth', ' cheek', ' face ', ' face,', ' face.', ' facial', ' eyelid', ' eyelash', ' lashes', ' eyebrow', ' brow ', ' brows', ' forehead', ' chin', ' jaw', ' nose']
+    SAFE = {1: 'First-person POV, right hand holds the product above the back of the left hand', 2: 'First-person POV, right hand slowly tilts the product to show its detail',
+            3: 'First-person POV, right hand slowly applies the product onto the back of the left hand', 4: 'First-person POV, right hand gently repeats it on the back of the left hand',
+            0: 'First-person POV, right hand holds the product beside the back of the left hand'}
+    def guard(o):
+        if isinstance(o, dict): return {k: guard(v) for k, v in o.items()}
+        if isinstance(o, list):
+            out = []
+            for v in o:
+                m = re.fullmatch(r'(.*)\{item\.s(\d+)en\}(.*)', v, re.S) if isinstance(v, str) else None
+                if not m: out.append(guard(v)); continue
+                k = int(m[2]); f = '{item.s%den}' % k; n['guard'] = n.get('guard', 0) + 1
+                bad = {'op': 'and', 'list': [{'op': 'eq', 'a': '{values.svChar}', 'b': H}, {'op': 'not', 'a': {'op': 'contains', 'a': f, 'b': 'POV'}},
+{'op': 'or', 'list': [{'op': 'contains', 'a': {'op': 'concat', 'parts': [' ', f, ' ']}, 'b': w} for w in FACE]}]}
+                out += [x for x in (m[1], {'op': 'block', 'sep': '', 'parts': [{'when': bad, 'value': SAFE[k % 5]}, {'when': {'op': 'not', 'a': bad}, 'value': f}]}, m[3]) if x != '']
+            return out
+        return o
+    for o in (c.get('ops') or c['pipeline']):
+        if o.get('id') in ('btVideo', 'btVideo2', 'btVideo3'): o['prompt'] = guard(o['prompt'])
+    assert n.get('guard') == 15, n
+    def warn(o):
+        if isinstance(o, dict):
+            for v in list(o.values()): warn(v)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                if isinstance(v, dict) and v.get('el') == 'grid-select' and v.get('field') == 'svChar':
+                    o.insert(i + 1, {'el': 'text', 'value': 'มีคลิปที่คิดบทไว้แล้ว — เปลี่ยนมุมแล้วต้องคิดบทใหม่ ไม่งั้นเสียงพากย์ยังเป็นบทเดิม', 'className': '!text-[14px] @[640px]:!text-[13px] !text-amber-600 leading-relaxed',
+                                     'when': {'op': 'gt', 'a': {'op': 'count', 'from': 'tasks'}, 'b': 0}}); n['warn'] = 1; return
+                warn(v)
+    warn(c['phases']); assert n.get('warn') == 1
     # --- สี
     c['theme']['vars'].update(LIGHT); c['theme']['modes']['dark'].update(DARK)
     out = json.dumps(c, ensure_ascii=False)
