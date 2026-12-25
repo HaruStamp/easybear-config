@@ -34797,7 +34797,7 @@
    "where": "s26en!=",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnVideo5",
@@ -37859,7 +37859,7 @@
    "where": "s21en!=",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnVideo4",
@@ -40921,7 +40921,7 @@
    "where": "s16en!=",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnVideo3",
@@ -43996,7 +43996,7 @@
    "where": "s11en!=",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnVideo2",
@@ -47058,7 +47058,7 @@
    "where": "s6en!=",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnVideo",
@@ -53877,7 +53877,7 @@
    "logDone": "[{item.productName} คลิป {item.clipIndex}] วิดีโอเสร็จแล้ว พร้อมดาวน์โหลด",
    "timeoutMs": 300000,
    "resolution": "{values.svRes}",
-   "maxAttempts": 2
+   "maxAttempts": 1
   },
   {
    "id": "mnCover",
@@ -77381,7 +77381,71 @@
                  "card": [
                   {
                    "el": "text",
-                   "value": "สร้างวิดีโอไม่สำเร็จ — กดลองใหม่",
+                   "value": {
+                    "op": "block",
+                    "sep": "",
+                    "parts": [
+                     {
+                      "when": {
+                       "op": "or",
+                       "list": [
+                        {
+                         "op": "eq",
+                         "a": "{item.meta.errorKind}",
+                         "b": "noretry"
+                        },
+                        {
+                         "op": "eq",
+                         "a": "{item.meta.errorKind}",
+                         "b": "policy"
+                        },
+                        {
+                         "op": "eq",
+                         "a": "{item.meta.errorKind}",
+                         "b": "unusual"
+                        },
+                        {
+                         "op": "eq",
+                         "a": "{item.meta.errorKind}",
+                         "b": "skipped"
+                        }
+                       ]
+                      },
+                      "value": "สร้างวิดีโอไม่สำเร็จ — กดลองใหม่"
+                     },
+                     {
+                      "when": {
+                       "op": "not",
+                       "a": {
+                        "op": "or",
+                        "list": [
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "noretry"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "policy"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "unusual"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "skipped"
+                         }
+                        ]
+                       }
+                      },
+                      "value": "สร้างวิดีโอไม่สำเร็จ · ดูคลังใน Flow ก่อน คลิปอาจเสร็จแล้ว ถ้าไม่มีค่อยกดลองใหม่"
+                     }
+                    ]
+                   },
                    "className": "!text-[13px] @[640px]:!text-[12px] font-bold !text-red-500"
                   },
                   {
@@ -82278,7 +82342,98 @@
                 },
                 {
                  "el": "text",
-                 "value": "{item.meta.error}",
+                 "value": {
+                  "op": "block",
+                  "sep": "",
+                  "parts": [
+                   {
+                    "when": {
+                     "op": "eq",
+                     "a": "{item.meta.errorKind}",
+                     "b": "timeout"
+                    },
+                    "value": "ดูคลังใน Flow ก่อน คลิปอาจเสร็จแล้ว ถ้าไม่มีค่อยกดลองใหม่ · ถ้า Flow แจ้งว่าติดเงื่อนไข ให้เปลี่ยนรูปตั้งต้น"
+                   },
+                   {
+                    "when": {
+                     "op": "and",
+                     "list": [
+                      {
+                       "op": "not",
+                       "a": {
+                        "op": "eq",
+                        "a": "{item.meta.errorKind}",
+                        "b": "timeout"
+                       }
+                      },
+                      {
+                       "op": "not",
+                       "a": {
+                        "op": "or",
+                        "list": [
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "noretry"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "policy"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "unusual"
+                         },
+                         {
+                          "op": "eq",
+                          "a": "{item.meta.errorKind}",
+                          "b": "skipped"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    },
+                    "value": {
+                     "op": "concat",
+                     "parts": [
+                      "ดูคลังใน Flow ก่อนกดลองใหม่ คลิปอาจเสร็จแล้ว · ",
+                      "{item.meta.error}"
+                     ]
+                    }
+                   },
+                   {
+                    "when": {
+                     "op": "or",
+                     "list": [
+                      {
+                       "op": "eq",
+                       "a": "{item.meta.errorKind}",
+                       "b": "noretry"
+                      },
+                      {
+                       "op": "eq",
+                       "a": "{item.meta.errorKind}",
+                       "b": "policy"
+                      },
+                      {
+                       "op": "eq",
+                       "a": "{item.meta.errorKind}",
+                       "b": "unusual"
+                      },
+                      {
+                       "op": "eq",
+                       "a": "{item.meta.errorKind}",
+                       "b": "skipped"
+                      }
+                     ]
+                    },
+                    "value": "{item.meta.error}"
+                   }
+                  ]
+                 },
                  "className": "!text-[11.5px] !text-white/75 leading-snug line-clamp-none @[420px]:line-clamp-3",
                  "when": "item.meta.error!="
                 },
