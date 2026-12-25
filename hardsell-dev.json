@@ -2269,8 +2269,80 @@
           "o7en": "{item.fields.s7en}",
           "o8en": "{item.fields.s8en}",
           "sizeInfo": "{parent.fields.sizeInfo}",
-          "caption": "{item.fields.caption}",
-          "hashtags": "{item.fields.hashtags}",
+          "caption": {
+            "op": "cond",
+            "when": {
+              "op": "eq",
+              "a": "{item.fields.caption}",
+              "b": ""
+            },
+            "then": {
+              "op": "pluck",
+              "from": "tasks",
+              "by": "prod",
+              "byId": "{item.fields.__parentId}",
+              "sep": "",
+              "tpl": {
+                "op": "cond",
+                "when": {
+                  "op": "eq",
+                  "a": "{item.fields.clipIndex}",
+                  "b": {
+                    "op": "add",
+                    "a": "{listIndex}",
+                    "b": 1
+                  }
+                },
+                "then": {
+                  "op": "coalesce",
+                  "parts": [
+                    "{item.data.capNew.caption}",
+                    "{item.data.board.caption}"
+                  ],
+                  "default": ""
+                },
+                "else": ""
+              }
+            },
+            "else": "{item.fields.caption}"
+          },
+          "hashtags": {
+            "op": "cond",
+            "when": {
+              "op": "eq",
+              "a": "{item.fields.hashtags}",
+              "b": ""
+            },
+            "then": {
+              "op": "pluck",
+              "from": "tasks",
+              "by": "prod",
+              "byId": "{item.fields.__parentId}",
+              "sep": "",
+              "tpl": {
+                "op": "cond",
+                "when": {
+                  "op": "eq",
+                  "a": "{item.fields.clipIndex}",
+                  "b": {
+                    "op": "add",
+                    "a": "{listIndex}",
+                    "b": 1
+                  }
+                },
+                "then": {
+                  "op": "coalesce",
+                  "parts": [
+                    "{item.data.capNew.hashtags}",
+                    "{item.data.board.hashtags}"
+                  ],
+                  "default": ""
+                },
+                "else": ""
+              }
+            },
+            "else": "{item.fields.hashtags}"
+          },
           "eTpl": {
             "op": "cond",
             "when": {
@@ -2436,6 +2508,245 @@
       },
       "logRun": "จัดคิวคลิปจากสินค้าที่เลือกใช้",
       "logDone": "จัดคิวแล้ว — พร้อมวาดภาพเฟรมแรก"
+    },
+    {
+      "id": "mnCapFill",
+      "type": "llm",
+      "over": "tasks",
+      "out": "board",
+      "parse": "json",
+      "where": [
+        "caption=",
+        "slots.video=",
+        "status@idle,done"
+      ],
+      "thinkingLevel": "low",
+      "maxAttempts": 1,
+      "systemInstruction": {
+        "op": "block",
+        "sep": "\n",
+        "parts": [
+          "เขียนแคปชันกับแฮชแท็กสำหรับโพสต์คลิปสั้น TikTok/Facebook จากบทที่ให้ · ตอบเป็น JSON object เดียว มี 2 คีย์นี้เท่านั้น: \"caption\" กับ \"hashtags\" ค่าเป็นข้อความทั้งคู่ ห้ามเว้นว่าง ห้ามมีข้อความอื่นนอก JSON",
+          "caption: 1-2 ประโยค ไม่เกิน 150 ตัวอักษร ฮุคแรงแบบขายดุ พูดถึงสินค้าและประโยชน์เท่าที่มีในบท ไม่มี emoji",
+          "hashtags: 5-7 อัน ขึ้นต้นด้วย # คั่นด้วยเว้นวรรค ตรงกับเรื่องในคลิป ไม่มีชื่อร้าน",
+          {
+            "when": {
+              "op": "or",
+              "a": {
+                "op": "contains",
+                "a": "{values.svLang}",
+                "b": "อังกฤษ"
+              },
+              "b": {
+                "op": "contains",
+                "a": "{values.svLang}",
+                "b": "English"
+              }
+            },
+            "value": "ภาษา: อังกฤษล้วนทั้ง caption และ hashtags ห้ามมีอักษรไทย"
+          },
+          {
+            "when": {
+              "op": "not",
+              "a": {
+                "op": "or",
+                "a": {
+                  "op": "contains",
+                  "a": "{values.svLang}",
+                  "b": "อังกฤษ"
+                },
+                "b": {
+                  "op": "contains",
+                  "a": "{values.svLang}",
+                  "b": "English"
+                }
+              }
+            },
+            "value": "ภาษา: caption ภาษาไทย · hashtags ไทยปนอังกฤษ"
+          },
+          "ห้ามแต่งเพิ่มจากบท: ราคา โปร ของแถม ของจำกัด ใกล้หมด คุณสมบัติ วัสดุ ผลลัพธ์ ตัวเลข",
+          "ห้ามอ้างว่าถ่ายจริง ลองใช้จริง ใช้มาแล้ว ตรงปก หรือรีวิวจากผู้ใช้จริง · ห้ามเล่าประสบการณ์ใช้เอง ให้ชวนดูแทน"
+        ]
+      },
+      "prompt": {
+        "op": "clamp",
+        "max": 3200,
+        "value": {
+          "op": "block",
+          "sep": "\n",
+          "parts": [
+            {
+              "when": "item.productName!=",
+              "value": "ชื่อ: {item.productName}"
+            },
+            {
+              "when": "item.synopsis!=",
+              "value": "เรื่องย่อ: {item.synopsis}"
+            },
+            "บทพูด:",
+            "{item.vo1}",
+            "{item.vo2}",
+            "{item.vo3}",
+            "{item.vo4}",
+            "{item.vo5}",
+            "{item.vo6}",
+            "{item.vo7}",
+            "{item.vo8}",
+            "{item.vo9}",
+            "{item.vo10}",
+            "{item.vo11}",
+            "{item.vo12}",
+            "{item.vo13}",
+            "{item.vo14}",
+            "{item.vo15}"
+          ]
+        }
+      },
+      "logRun": "คลิปนี้ยังไม่มีแคปชัน กำลังคิดให้อีกครั้ง…",
+      "aux": true
+    },
+    {
+      "id": "mnCapSet",
+      "type": "transform",
+      "over": "tasks",
+      "out": "board",
+      "fn": "setFields",
+      "pace": false,
+      "where": [
+        "caption=",
+        "data.board.caption!=",
+        "slots.video=",
+        "status@idle,done"
+      ],
+      "setFields": {
+        "where": [
+          "caption=",
+          "data.board.caption!="
+        ],
+        "fields": {
+          "hashtags": "{item.data.board.hashtags}",
+          "caption": "{item.data.board.caption}"
+        }
+      },
+      "aux": true
+    },
+    {
+      "id": "mnCapNew",
+      "type": "llm",
+      "over": "tasks",
+      "out": "capNew",
+      "parse": "json",
+      "where": [
+        "caption=",
+        "status!=stale"
+      ],
+      "thinkingLevel": "low",
+      "maxAttempts": 1,
+      "systemInstruction": {
+        "op": "block",
+        "sep": "\n",
+        "parts": [
+          "เขียนแคปชันกับแฮชแท็กสำหรับโพสต์คลิปสั้น TikTok/Facebook จากบทที่ให้ · ตอบเป็น JSON object เดียว มี 2 คีย์นี้เท่านั้น: \"caption\" กับ \"hashtags\" ค่าเป็นข้อความทั้งคู่ ห้ามเว้นว่าง ห้ามมีข้อความอื่นนอก JSON",
+          "caption: 1-2 ประโยค ไม่เกิน 150 ตัวอักษร ฮุคแรงแบบขายดุ พูดถึงสินค้าและประโยชน์เท่าที่มีในบท ไม่มี emoji",
+          "hashtags: 5-7 อัน ขึ้นต้นด้วย # คั่นด้วยเว้นวรรค ตรงกับเรื่องในคลิป ไม่มีชื่อร้าน",
+          {
+            "when": {
+              "op": "or",
+              "a": {
+                "op": "contains",
+                "a": "{values.svLang}",
+                "b": "อังกฤษ"
+              },
+              "b": {
+                "op": "contains",
+                "a": "{values.svLang}",
+                "b": "English"
+              }
+            },
+            "value": "ภาษา: อังกฤษล้วนทั้ง caption และ hashtags ห้ามมีอักษรไทย"
+          },
+          {
+            "when": {
+              "op": "not",
+              "a": {
+                "op": "or",
+                "a": {
+                  "op": "contains",
+                  "a": "{values.svLang}",
+                  "b": "อังกฤษ"
+                },
+                "b": {
+                  "op": "contains",
+                  "a": "{values.svLang}",
+                  "b": "English"
+                }
+              }
+            },
+            "value": "ภาษา: caption ภาษาไทย · hashtags ไทยปนอังกฤษ"
+          },
+          "ห้ามแต่งเพิ่มจากบท: ราคา โปร ของแถม ของจำกัด ใกล้หมด คุณสมบัติ วัสดุ ผลลัพธ์ ตัวเลข",
+          "ห้ามอ้างว่าถ่ายจริง ลองใช้จริง ใช้มาแล้ว ตรงปก หรือรีวิวจากผู้ใช้จริง · ห้ามเล่าประสบการณ์ใช้เอง ให้ชวนดูแทน"
+        ]
+      },
+      "prompt": {
+        "op": "clamp",
+        "max": 3200,
+        "value": {
+          "op": "block",
+          "sep": "\n",
+          "parts": [
+            {
+              "when": "item.productName!=",
+              "value": "ชื่อ: {item.productName}"
+            },
+            {
+              "when": "item.synopsis!=",
+              "value": "เรื่องย่อ: {item.synopsis}"
+            },
+            "บทพูด:",
+            "{item.vo1}",
+            "{item.vo2}",
+            "{item.vo3}",
+            "{item.vo4}",
+            "{item.vo5}",
+            "{item.vo6}",
+            "{item.vo7}",
+            "{item.vo8}",
+            "{item.vo9}",
+            "{item.vo10}",
+            "{item.vo11}",
+            "{item.vo12}",
+            "{item.vo13}",
+            "{item.vo14}",
+            "{item.vo15}"
+          ]
+        }
+      },
+      "logRun": "กำลังคิดแคปชันใหม่…",
+      "aux": true
+    },
+    {
+      "id": "mnCapSetNew",
+      "type": "transform",
+      "over": "tasks",
+      "out": "__capNew",
+      "fn": "setFields",
+      "pace": false,
+      "where": [
+        "caption=",
+        "data.capNew.caption!="
+      ],
+      "setFields": {
+        "where": [
+          "caption=",
+          "data.capNew.caption!="
+        ],
+        "fields": {
+          "hashtags": "{item.data.capNew.hashtags}",
+          "caption": "{item.data.capNew.caption}"
+        }
+      },
+      "aux": true
     },
     {
       "id": "mnBoard",
@@ -8702,7 +9013,9 @@
                   "el": "gen-phase",
                   "ops": [
                     "mnPlan",
-                    "mnQueue"
+                    "mnQueue",
+                    "mnCapFill",
+                    "mnCapSet"
                   ],
                   "to": "",
                   "icon": "edit_note",
@@ -11192,7 +11505,9 @@
                       "el": "gen-phase",
                       "ops": [
                         "mnPlan",
-                        "mnQueue"
+                        "mnQueue",
+                        "mnCapFill",
+                        "mnCapSet"
                       ],
                       "perProduct": true,
                       "icon": "playlist_add",
@@ -16602,6 +16917,53 @@
                                       "icon": "content_copy",
                                       "variant": "ghost",
                                       "className": "w-full justify-center !h-12 !rounded-xl !text-[15px] @[640px]:!text-[14px] font-bold !min-h-[48px] @[420px]:!min-h-0 border border-[var(--ev-border)] !bg-[var(--ev-surface)]"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "el": "box",
+                                  "when": {
+                                    "op": "and",
+                                    "list": [
+                                      {
+                                        "op": "eq",
+                                        "a": "{item.caption}",
+                                        "b": ""
+                                      },
+                                      {
+                                        "op": "not",
+                                        "a": {
+                                          "op": "eq",
+                                          "a": "{item.s1th}",
+                                          "b": ""
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "className": "cap-empty mt-2 flex flex-col gap-2 rounded-2xl border border-dashed border-[var(--ev-border)] bg-[var(--ev-surface)] p-3",
+                                  "card": [
+                                    {
+                                      "el": "text",
+                                      "value": "คลิปนี้ยังไม่มีแคปชัน",
+                                      "className": "!text-[13px] !text-[var(--ev-text)] leading-relaxed text-center"
+                                    },
+                                    {
+                                      "el": "retry-button",
+                                      "op": "mnCapNew",
+                                      "chain": [
+                                        "mnCapNew",
+                                        "mnCapSetNew"
+                                      ],
+                                      "label": "คิดแคปชันใหม่",
+                                      "loadingLabel": "กำลังคิด…",
+                                      "icon": "refresh",
+                                      "variant": "ghost",
+                                      "disabledWhen": {
+                                        "op": "eq",
+                                        "a": "{item.status}",
+                                        "b": "stale"
+                                      },
+                                      "className": "w-full justify-center !min-h-[48px] !rounded-xl !text-[14px] !px-2 font-bold whitespace-nowrap border border-[var(--ev-border)] !bg-[var(--ev-bg)]"
                                     }
                                   ]
                                 },
@@ -23320,6 +23682,53 @@
                                   "className": "w-full mt-auto justify-center !min-h-[48px] @[420px]:!min-h-0 @[420px]:!h-10 !rounded-xl !text-[13px] !px-2 font-bold whitespace-nowrap border border-[var(--ev-border)] !bg-[var(--ev-bg)]"
                                 }
                               ]
+                            },
+                            {
+                              "el": "box",
+                              "when": {
+                                "op": "and",
+                                "list": [
+                                  {
+                                    "op": "eq",
+                                    "a": "{item.caption}",
+                                    "b": ""
+                                  },
+                                  {
+                                    "op": "not",
+                                    "a": {
+                                      "op": "eq",
+                                      "a": "{item.s1th}",
+                                      "b": ""
+                                    }
+                                  }
+                                ]
+                              },
+                              "className": "cap-empty mt-2 flex flex-col gap-2 rounded-2xl border border-dashed border-[var(--ev-border)] bg-[var(--ev-surface)] p-3",
+                              "card": [
+                                {
+                                  "el": "text",
+                                  "value": "คลิปนี้ยังไม่มีแคปชัน",
+                                  "className": "!text-[13px] !text-[var(--ev-text)] leading-relaxed text-center"
+                                },
+                                {
+                                  "el": "retry-button",
+                                  "op": "mnCapNew",
+                                  "chain": [
+                                    "mnCapNew",
+                                    "mnCapSetNew"
+                                  ],
+                                  "label": "คิดแคปชันใหม่",
+                                  "loadingLabel": "กำลังคิด…",
+                                  "icon": "refresh",
+                                  "variant": "ghost",
+                                  "disabledWhen": {
+                                    "op": "eq",
+                                    "a": "{item.status}",
+                                    "b": "stale"
+                                  },
+                                  "className": "w-full justify-center !min-h-[48px] !rounded-xl !text-[14px] !px-2 font-bold whitespace-nowrap border border-[var(--ev-border)] !bg-[var(--ev-bg)]"
+                                }
+                              ]
                             }
                           ]
                         }
@@ -23652,7 +24061,11 @@
       "mnBoard": "กำลังวาดสตอรีบอร์ด",
       "mnVideo": "กำลังสร้างวิดีโอ",
       "mnVideo2": "กำลังสร้างวิดีโอ",
-      "mnCover": "กำลังสร้างปก"
+      "mnCover": "กำลังสร้างปก",
+      "mnCapFill": "กำลังคิดแคปชัน",
+      "mnCapSet": "กำลังคิดแคปชัน",
+      "mnCapNew": "กำลังคิดแคปชัน",
+      "mnCapSetNew": "กำลังคิดแคปชัน"
     },
     "voicePlan": {
       "เสียงผู้หญิง": "เสียงพากย์ของคลิปนี้เป็น \"ผู้หญิง\" — ถ้ามีคำลงท้าย voN ทุกฉาก ต้องใช้คำลงท้าย ค่ะ/คะ เท่านั้น ห้ามใช้ ครับ/ครับผม เด็ดขาด (แต่ไม่ต้องใส่ทุกประโยค — อย่างมาก 2 ครั้งต่อคลิป ตามกฎคำลงท้ายในคำสั่งระบบ) · สรรพนามแทนผู้พูดใช้ \"เรา\" หรือไม่ต้องมีสรรพนาม ห้ามใช้ \"ผม\" · ห้ามผสมคำลงท้ายสองเพศในคลิปเดียวกัน · ถ้าโหมดมีพรีเซนเตอร์และผู้ใช้ไม่ได้ระบุเพศพรีเซนเตอร์ ให้พรีเซนเตอร์เป็นผู้หญิงเพื่อให้ตรงกับเสียง · ใส่ค่า \"หญิง\" ในฟิลด์ voice ของทุกคลิป",
@@ -23822,7 +24235,11 @@
       "mnBoard": "image",
       "mnVideo": "movie",
       "mnVideo2": "movie",
-      "mnCover": "image"
+      "mnCover": "image",
+      "mnCapFill": "chat",
+      "mnCapSet": "chat",
+      "mnCapNew": "chat",
+      "mnCapSetNew": "chat"
     },
     "tplName": {
       "ugc-review": "UGC รีวิว",
@@ -24510,6 +24927,8 @@
       "queue": "mnQueue",
       "gens": [
         "mnBoard",
+        "mnCapFill",
+        "mnCapSet",
         "mnVideo",
         "mnVideo2"
       ],
