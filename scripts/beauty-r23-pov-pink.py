@@ -74,6 +74,8 @@ def main(p):
     M = P[37]['parts']
     a = '(หยดเซรั่มไหลลงแก้มช้า ๆ · ปาดลิปช้า ๆ · แตะพัฟเบา ๆ · ปัดคิ้วช้า ๆ) · camN เป็นการเคลื่อนกล้องช้า เช่น "ดอลลี่อินช้าๆ" "แพนเนิบๆ" ห้ามคำว่า ตัด/สลับ/เร็ว'
     assert a in M[1] and M[3].startswith('- ลำดับแนะนำ') and M[4].startswith('- นางแบบไม่ขยับปาก') and M[9].startswith('- s*en')
+    assert 'แนว Macro Beauty' in M[0]
+    M[0] = sw(M[0], '\n\n— กฎโหมดเห็นแค่มือ มุม POV (สำคัญกว่ากฎทั่วไปหากขัดกัน) —\n')
     M[1] = sw(M[1], M[1].replace(a, '(หยดเซรั่มไหลลงหลังมือช้า ๆ · ปาดสวอตช์ช้า ๆ · แตะพัฟบนหลังมือเบา ๆ) · camN ทุกฉาก = มุมสายตาคนถือ กล้องนิ่ง ห้ามคำว่า ตัด/สลับ/เร็ว'))
     M[3] = sw(M[3], '- ลำดับแนะนำ: ฉาก 1 มือขวาถือสินค้าโชว์ฉลากเหนือโต๊ะ → ฉาก 2 โชว์เนื้อ/สีสินค้า → ฉาก 3 ทาช้า ๆ บนหลังมือซ้าย → ฉาก 4 ผลบนหลังมือชัด → ฉาก 5 สินค้าคู่หลังมือชวนซื้อ\n')
     M[4] = sw(M[4], '- ไม่มีคนพูดในภาพ (เสียงพากย์ทับ) · ห้ามเขียนว่า talking/speaking/says ใน s*en\n- สินค้าลิป: โชว์สีเป็นสวอตช์บนหลังมือซ้ายเท่านั้น ห้ามเห็นหรือเขียนถึงปากในภาพ · สวอตช์สีเต็ม ตรงเนื้อลิปในรูปสินค้า\n')
@@ -116,6 +118,16 @@ def main(p):
     # --- ปก
     O['btCover']['prompt']['parts'].append({'op': 'block', 'sep': '', 'parts': [{'when': copy.deepcopy(IS), 'value': COVER}]})
     assert n == {'charPlan': 2, 'charBoard': 4, 'charBoardLook': 4, 'charVideoEN': 4, 'charVideoENLook': 4, 'guide': n.get('guide'), 'cat': 3, 'bend': 3, 'cam': 15, 'frame': 3, 'open': 3, 'bg': 3} and n['guide'], n
+    # --- ชื่อปุ่ม: ให้ทีมและลูกค้ารู้ว่าโหมดนี้คือ POV
+    def lab(o):
+        if isinstance(o, dict):
+            if o.get('value') == H and o.get('label') == 'เห็นแค่มือ':
+                o['label'] = 'เห็นแค่มือ (POV)'; n['label'] = n.get('label', 0) + 1
+                if 'desc' in o: o['desc'] = 'มุมสายตาคนถือ ทาบนหลังมือ ไม่เห็นหน้า'
+            for v in o.values(): lab(v)
+        elif isinstance(o, list):
+            for v in o: lab(v)
+    lab(c['phases']); assert n.get('label', 0) >= 1
     # --- สี
     c['theme']['vars'].update(LIGHT); c['theme']['modes']['dark'].update(DARK)
     out = json.dumps(c, ensure_ascii=False)
