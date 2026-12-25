@@ -5,6 +5,9 @@ import json,sys
 RULE=('\n\nกฎห้ามอ้างว่าเป็นของจริง (ใช้ทุกคลิป ทั้งแบบมีรูปและไม่มีรูปสินค้า): ภาพและคลิปนี้สร้างด้วย AI '
  'ห้ามอ้างว่า ถ่ายจากงานจริง ถ่ายจริง ใส่จริง ลองใช้จริง ภาพจากของจริง ตรงปก รีวิวจากผู้ใช้จริง หรือคำความหมายเดียวกันทั้งไทยและอังกฤษ (real photo, filmed for real, actually worn, real customer review) '
  'ในทุกช่องที่ตอบ: บทพูด ข้อความบนจอ ชื่อคลิป เรื่องย่อ แคปชัน แฮชแท็ก')
+# รอบ 2 (หัวหน้าแผนก my2b00r7k9x3): "เราลองเสื้อ...ตัวนี้" นับเป็นอ้างว่าใส่จริง
+RULE2=(' · ห้ามผู้พูดอ้างประสบการณ์กับสินค้าเอง เช่น เราลอง ลองใส่แล้ว ใช้มาแล้ว ให้ชวนดูแทน เช่น "มาดู...ตัวนี้" '
+ 'ยกเว้นผู้ใช้เขียนประสบการณ์นั้นมาในข้อมูลเอง')
 OLD_FASHION=' never claim it is filmed from the real item (no ถ่ายจากงานจริง ของจริง ตรงปก);'
 APPS={'beauty':('btPlan',24),'minimal':('mnPlan',24),'podcast':('mnPlan',24),'showhow':('mnPlan',3),'hardsell':('mnPlan',8),'fashion':('mnPlan',0)}
 def find(o,i):
@@ -19,12 +22,13 @@ enc=lambda s: json.dumps(s,ensure_ascii=False)
 for a in sys.argv[1:] or APPS:
     op,i=APPS[a]; p=f'{a}-dev.json'; raw=open(p,encoding='utf-8').read()
     leaf=find(json.loads(raw),op)['systemInstruction']['parts'][i]
-    if RULE.strip() in leaf: print(a,'มีแล้ว'); continue
-    if a=='fashion':
+    if RULE2 in leaf: print(a,'มีแล้ว'); continue
+    if RULE.strip() in leaf: new=leaf.replace(RULE.strip(),RULE.strip()+RULE2)
+    elif a=='fashion':
         mark='scenes, speech, on-screen text).\n'
         assert leaf.count(mark)==1 and leaf.count(OLD_FASHION)==1
-        new=leaf.replace(OLD_FASHION,'').replace(mark,mark.rstrip('\n')+RULE.replace('\n\n','\n')+'\n')
-    else: new=leaf+RULE
+        new=leaf.replace(OLD_FASHION,'').replace(mark,mark.rstrip('\n')+(RULE+RULE2).replace('\n\n','\n')+'\n')
+    else: new=leaf+RULE+RULE2
     assert raw.count(enc(leaf))==1,(a,raw.count(enc(leaf)))
     raw=raw.replace(enc(leaf),enc(new)); json.loads(raw)
     open(p,'w',encoding='utf-8').write(raw); print(a,'ใส่แล้ว')
