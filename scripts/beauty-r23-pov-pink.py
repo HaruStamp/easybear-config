@@ -120,6 +120,8 @@ def main(p):
     c['theme']['vars'].update(LIGHT); c['theme']['modes']['dark'].update(DARK)
     out = json.dumps(c, ensure_ascii=False)
     for a, b in COLORS.items(): n[a] = len(re.findall(a, out, re.I)); out = re.sub(a, b, out, flags=re.I)
+    a = 'ring-[var(--ev-accent)]/15'   # Tailwind ผสมความใสกับ var ไม่ได้ ⇒ ได้วงแหวนสีฟ้าค่าเริ่มต้นของ Tailwind
+    n['ring'] = out.count(a); assert n['ring'] == 3; out = out.replace(a, 'ring-[#d6457f]/20')
     json.loads(out); open(p, 'w', encoding='utf-8').write(out + nl); print(p, 'แก้แล้ว', n)
 
 
