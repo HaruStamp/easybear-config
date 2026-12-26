@@ -26717,9 +26717,153 @@
                                 "parts": [
                                   "มีคลิปพลาด ",
                                   {
-                                    "op": "count",
-                                    "from": "tasks",
-                                    "where": "status=error"
+                                    "op": "sub",
+                                    "a": {
+                                      "op": "count",
+                                      "from": "tasks",
+                                      "where": "status=error"
+                                    },
+                                    "b": {
+                                      "op": "listLen",
+                                      "value": {
+                                        "op": "pluck",
+                                        "from": "tasks",
+                                        "sep": ",",
+                                        "tpl": {
+                                          "op": "block",
+                                          "parts": [
+                                            {
+                                              "when": {
+                                                "op": "and",
+                                                "list": [
+                                                  {
+                                                    "op": "eq",
+                                                    "a": "{item.status}",
+                                                    "b": "error"
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.base64}",
+                                                          "b": ""
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.mediaId}",
+                                                          "b": ""
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s11en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "20"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "or",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.base64}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s6en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "10"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "or",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.base64}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "value": "x"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
                                   },
                                   " ตัว — ดูคลังใน Flow ก่อน ถ้าไม่มีค่อยกดลองใหม่"
                                 ]
@@ -26750,32 +26894,157 @@
                                   }
                                 },
                                 "b": {
-                                  "op": "and",
+                                  "op": "gt",
                                   "a": {
-                                    "op": "gt",
+                                    "op": "sub",
                                     "a": {
                                       "op": "count",
                                       "from": "tasks",
                                       "where": "status=error"
                                     },
-                                    "b": 0
-                                  },
-                                  "b": {
-                                    "op": "gt",
-                                    "a": {
-                                      "op": "sub",
-                                      "a": {
-                                        "op": "count",
-                                        "from": "tasks"
-                                      },
-                                      "b": {
-                                        "op": "count",
+                                    "b": {
+                                      "op": "listLen",
+                                      "value": {
+                                        "op": "pluck",
                                         "from": "tasks",
-                                        "slot": "video"
+                                        "sep": ",",
+                                        "tpl": {
+                                          "op": "block",
+                                          "parts": [
+                                            {
+                                              "when": {
+                                                "op": "and",
+                                                "list": [
+                                                  {
+                                                    "op": "eq",
+                                                    "a": "{item.status}",
+                                                    "b": "error"
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.base64}",
+                                                          "b": ""
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.mediaId}",
+                                                          "b": ""
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s11en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "20"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "or",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.base64}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s6en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "10"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "or",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.base64}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "value": "x"
+                                            }
+                                          ]
+                                        }
                                       }
-                                    },
-                                    "b": 0
-                                  }
+                                    }
+                                  },
+                                  "b": 0
                                 }
                               },
                               "className": "!text-[13.5px] @[640px]:!text-[13px] font-bold !text-red-500"
@@ -26787,12 +27056,147 @@
                                 "parts": [
                                   "คลิปครบแล้ว ",
                                   {
-                                    "op": "count",
-                                    "from": "tasks",
-                                    "where": "status=error",
-                                    "slot": "video"
+                                    "op": "listLen",
+                                    "value": {
+                                      "op": "pluck",
+                                      "from": "tasks",
+                                      "sep": ",",
+                                      "tpl": {
+                                        "op": "block",
+                                        "parts": [
+                                          {
+                                            "when": {
+                                              "op": "and",
+                                              "list": [
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.status}",
+                                                  "b": "error"
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video.base64}",
+                                                        "b": ""
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video.mediaId}",
+                                                        "b": ""
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s11en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "20"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.base64}",
+                                                            "b": ""
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s6en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "10"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.base64}",
+                                                            "b": ""
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "value": "x"
+                                          }
+                                        ]
+                                      }
+                                    }
                                   },
-                                  " ตัว แต่ครั้งล่าสุดที่สั่งทำใหม่ไม่สำเร็จ — ของเดิมยังใช้ได้ตามปกติ · ถ้าจะลองใหม่ กดปุ่ม “Gen ใหม่” ที่การ์ดคลิปข้างล่าง"
+                                  " ตัว แต่ครั้งล่าสุดที่สั่งทำใหม่ไม่สำเร็จ — ของเดิมยังใช้ได้ตามปกติ · ถ้าจะลองใหม่ กดปุ่ม “Gen วิดีโอใหม่” ที่การ์ดคลิปข้างล่าง"
                                 ]
                               },
                               "when": {
@@ -26823,10 +27227,145 @@
                                 "b": {
                                   "op": "gt",
                                   "a": {
-                                    "op": "count",
-                                    "from": "tasks",
-                                    "where": "status=error",
-                                    "slot": "video"
+                                    "op": "listLen",
+                                    "value": {
+                                      "op": "pluck",
+                                      "from": "tasks",
+                                      "sep": ",",
+                                      "tpl": {
+                                        "op": "block",
+                                        "parts": [
+                                          {
+                                            "when": {
+                                              "op": "and",
+                                              "list": [
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.status}",
+                                                  "b": "error"
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video.base64}",
+                                                        "b": ""
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video.mediaId}",
+                                                        "b": ""
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s11en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "20"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.base64}",
+                                                            "b": ""
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s6en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "10"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.base64}",
+                                                            "b": ""
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "value": "x"
+                                          }
+                                        ]
+                                      }
+                                    }
                                   },
                                   "b": 0
                                 }
@@ -27256,15 +27795,168 @@
                                 "parts": [
                                   "ลองใหม่ที่พลาด · ",
                                   {
-                                    "op": "sub",
+                                    "op": "add",
                                     "a": {
-                                      "op": "count",
-                                      "from": "tasks"
+                                      "op": "sub",
+                                      "a": {
+                                        "op": "count",
+                                        "from": "tasks"
+                                      },
+                                      "b": {
+                                        "op": "count",
+                                        "from": "tasks",
+                                        "slot": "video"
+                                      }
                                     },
                                     "b": {
-                                      "op": "count",
-                                      "from": "tasks",
-                                      "slot": "video"
+                                      "op": "sub",
+                                      "a": {
+                                        "op": "count",
+                                        "from": "tasks",
+                                        "where": "status=error",
+                                        "slot": "video"
+                                      },
+                                      "b": {
+                                        "op": "listLen",
+                                        "value": {
+                                          "op": "pluck",
+                                          "from": "tasks",
+                                          "sep": ",",
+                                          "tpl": {
+                                            "op": "block",
+                                            "parts": [
+                                              {
+                                                "when": {
+                                                  "op": "and",
+                                                  "list": [
+                                                    {
+                                                      "op": "eq",
+                                                      "a": "{item.status}",
+                                                      "b": "error"
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video.base64}",
+                                                            "b": ""
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "and",
+                                                            "list": [
+                                                              {
+                                                                "op": "not",
+                                                                "a": {
+                                                                  "op": "eq",
+                                                                  "a": "{item.fields.s11en}",
+                                                                  "b": ""
+                                                                }
+                                                              },
+                                                              {
+                                                                "op": "gt",
+                                                                "a": "{values.svSec}",
+                                                                "b": "20"
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "or",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video3.base64}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video3.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "op": "or",
+                                                      "list": [
+                                                        {
+                                                          "op": "not",
+                                                          "a": {
+                                                            "op": "and",
+                                                            "list": [
+                                                              {
+                                                                "op": "not",
+                                                                "a": {
+                                                                  "op": "eq",
+                                                                  "a": "{item.fields.s6en}",
+                                                                  "b": ""
+                                                                }
+                                                              },
+                                                              {
+                                                                "op": "gt",
+                                                                "a": "{values.svSec}",
+                                                                "b": "10"
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        {
+                                                          "op": "or",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video2.base64}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video2.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                "value": "x"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
                                     }
                                   },
                                   " คลิป"
@@ -27307,20 +27999,179 @@
                                     "b": 0
                                   },
                                   "b": {
-                                    "op": "gt",
-                                    "a": {
-                                      "op": "sub",
-                                      "a": {
-                                        "op": "count",
-                                        "from": "tasks"
+                                    "op": "or",
+                                    "list": [
+                                      {
+                                        "op": "gt",
+                                        "a": {
+                                          "op": "sub",
+                                          "a": {
+                                            "op": "count",
+                                            "from": "tasks"
+                                          },
+                                          "b": {
+                                            "op": "count",
+                                            "from": "tasks",
+                                            "slot": "video"
+                                          }
+                                        },
+                                        "b": 0
                                       },
-                                      "b": {
-                                        "op": "count",
-                                        "from": "tasks",
-                                        "slot": "video"
+                                      {
+                                        "op": "gt",
+                                        "a": {
+                                          "op": "sub",
+                                          "a": {
+                                            "op": "count",
+                                            "from": "tasks",
+                                            "where": "status=error",
+                                            "slot": "video"
+                                          },
+                                          "b": {
+                                            "op": "listLen",
+                                            "value": {
+                                              "op": "pluck",
+                                              "from": "tasks",
+                                              "sep": ",",
+                                              "tpl": {
+                                                "op": "block",
+                                                "parts": [
+                                                  {
+                                                    "when": {
+                                                      "op": "and",
+                                                      "list": [
+                                                        {
+                                                          "op": "eq",
+                                                          "a": "{item.status}",
+                                                          "b": "error"
+                                                        },
+                                                        {
+                                                          "op": "or",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video.base64}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "op": "or",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "and",
+                                                                "list": [
+                                                                  {
+                                                                    "op": "not",
+                                                                    "a": {
+                                                                      "op": "eq",
+                                                                      "a": "{item.fields.s11en}",
+                                                                      "b": ""
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "op": "gt",
+                                                                    "a": "{values.svSec}",
+                                                                    "b": "20"
+                                                                  }
+                                                                ]
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "or",
+                                                              "list": [
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.slots.video3.base64}",
+                                                                    "b": ""
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.slots.video3.mediaId}",
+                                                                    "b": ""
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "op": "or",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "and",
+                                                                "list": [
+                                                                  {
+                                                                    "op": "not",
+                                                                    "a": {
+                                                                      "op": "eq",
+                                                                      "a": "{item.fields.s6en}",
+                                                                      "b": ""
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "op": "gt",
+                                                                    "a": "{values.svSec}",
+                                                                    "b": "10"
+                                                                  }
+                                                                ]
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "or",
+                                                              "list": [
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.slots.video2.base64}",
+                                                                    "b": ""
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.slots.video2.mediaId}",
+                                                                    "b": ""
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    "value": "x"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "b": 0
                                       }
-                                    },
-                                    "b": 0
+                                    ]
                                   }
                                 }
                               },
@@ -41003,15 +41854,168 @@
                         "parts": [
                           "ลองใหม่ที่พลาด · ",
                           {
-                            "op": "sub",
+                            "op": "add",
                             "a": {
-                              "op": "count",
-                              "from": "tasks"
+                              "op": "sub",
+                              "a": {
+                                "op": "count",
+                                "from": "tasks"
+                              },
+                              "b": {
+                                "op": "count",
+                                "from": "tasks",
+                                "slot": "video"
+                              }
                             },
                             "b": {
-                              "op": "count",
-                              "from": "tasks",
-                              "slot": "video"
+                              "op": "sub",
+                              "a": {
+                                "op": "count",
+                                "from": "tasks",
+                                "where": "status=error",
+                                "slot": "video"
+                              },
+                              "b": {
+                                "op": "listLen",
+                                "value": {
+                                  "op": "pluck",
+                                  "from": "tasks",
+                                  "sep": ",",
+                                  "tpl": {
+                                    "op": "block",
+                                    "parts": [
+                                      {
+                                        "when": {
+                                          "op": "and",
+                                          "list": [
+                                            {
+                                              "op": "eq",
+                                              "a": "{item.status}",
+                                              "b": "error"
+                                            },
+                                            {
+                                              "op": "or",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "eq",
+                                                    "a": "{item.slots.video.base64}",
+                                                    "b": ""
+                                                  }
+                                                },
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "eq",
+                                                    "a": "{item.slots.video.mediaId}",
+                                                    "b": ""
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "op": "or",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "and",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.fields.s11en}",
+                                                          "b": ""
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "gt",
+                                                        "a": "{values.svSec}",
+                                                        "b": "20"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video3.base64}",
+                                                        "b": ""
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video3.mediaId}",
+                                                        "b": ""
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "op": "or",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "and",
+                                                    "list": [
+                                                      {
+                                                        "op": "not",
+                                                        "a": {
+                                                          "op": "eq",
+                                                          "a": "{item.fields.s6en}",
+                                                          "b": ""
+                                                        }
+                                                      },
+                                                      {
+                                                        "op": "gt",
+                                                        "a": "{values.svSec}",
+                                                        "b": "10"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                {
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video2.base64}",
+                                                        "b": ""
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "not",
+                                                      "a": {
+                                                        "op": "eq",
+                                                        "a": "{item.slots.video2.mediaId}",
+                                                        "b": ""
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "value": "x"
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
                             }
                           },
                           " คลิป"
