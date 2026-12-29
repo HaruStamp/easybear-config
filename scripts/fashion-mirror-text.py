@@ -1,22 +1,34 @@
 #!/usr/bin/env python3
 """fashion: เซลฟี่หน้ากระจก ตัวหนังสือบนเสื้อกลับด้าน (พี่หมีแจ้ง 29 ธ.ค. · ลูกค้าโพสต์แล้วโดนแจ้งละเมิด)
-ต้นเหตุ: คำสั่งภาพเปิดบอกว่า "the photo IS the reflection" ⇒ โมเดลกลับด้านแบบกระจกจริง แล้ววิดีโอต่อจากภาพนั้น (startFrame)
-แก้: คงท่าเซลฟี่หน้ากระจก แต่สั่งว่าภาพกลับด้านคืนแล้ว ตัวหนังสืออ่านซ้ายไปขวาตรงรูปสินค้า · แก้ 3 ชุด (บท ภาพเปิด วิดีโอ) เฉพาะ mirror
-ใช้: python3 scripts/fashion-mirror-text.py fashion-dev.json fashion-public.json  (รันซ้ำได้)
+ต้นเหตุ: คำว่า mirror/reflection ในคำสั่ง ⇒ โมเดลกลับด้านทั้งภาพ แล้ววิดีโอต่อจากภาพนั้น (startFrame)
+ลองแล้วไม่ได้ผล: คงคำว่า mirror แล้วสั่งห้ามกลับด้าน (un-mirrored, reads left-to-right) = ยังกลับ 4/4 ใบ (c91cf3d)
+แก้: เอากระจกออกจากคำสั่ง (บท ภาพเปิด วิดีโอ คำบรรยายห้อง) คงท่าชูมือถือเซลฟี่ OOTD หันหากล้อง · ค่า mirror และชื่อบนจอเหมือนเดิม
+ใช้: python3 scripts/fashion-mirror-text.py fashion-dev.json fashion-public.json  (รันซ้ำได้ · รับไฟล์ก่อนแก้เท่านั้น)
 """
-import json, sys
+import json, os, sys
 
+FRAME = " A slim full-length wooden frame stands around her like a doorway, she is inside it." if os.environ.get('FRAME') else ""
 FIX = [
  # บท
- ("we see her reflection head-to-toe, like a real seller's OOTD video.",
-  "we see her head-to-toe like a real seller's OOTD video, un-mirrored (never write \"reflection\")."),
- ("She talks to the reflection the whole time.", "She talks to the mirror the whole time."),
+ ("MIRROR SELFIE — ONE continuous take", "OOTD PHONE SELFIE — ONE continuous take"),
+ ("The model stands in front of a full-length mirror holding a smartphone; we see her reflection head-to-toe, like a real seller's OOTD video.",
+  "The model faces the camera holding up her smartphone in one hand, head-to-toe, like a real seller's OOTD video."),
+ ("She talks to the reflection the whole time.", "She talks to the camera the whole time."),
+ (" If the chosen place has no mirror, put a full-length standing mirror in it.", " In sNen / camN never write mirror or reflection."),
  # ภาพเปิด
  ("mirror selfie: the photo IS the reflection in a full-length mirror — the model holds a smartphone in one hand (phone visible in the reflection), full body head-to-toe visible, relaxed natural stance",
-  "mirror-selfie look, already un-mirrored: the model faces us holding a smartphone in one hand (phone visible), full body head-to-toe visible, relaxed natural stance. Any lettering, numbers or print on the garment is kept and reads normally left-to-right, exactly as in the garment photo — never reversed or mirror-written; chest prints, pockets and buttons stay on the same side of the picture as in the garment photo"),
+  "straight-on photo taken by a friend standing in front of her: the model faces the camera, holding up her own smartphone in one hand in an OOTD selfie pose, full body head-to-toe visible, relaxed natural stance." + FRAME + " The front of the garment looks exactly like the garment photo: same lettering, readable left to right, every print, pocket and button on the same side of the picture"),
  # วิดีโอ
  ("mirror selfie: we see the model's reflection in a full-length mirror; she holds a smartphone in one hand (visible in the reflection, natural slight hand-held shake);",
-  "mirror selfie, un-mirrored: she faces us, phone in one hand (slight hand-held shake); garment lettering reads left-to-right as in the opening frame, never flipped;"),
+  "OOTD selfie pose: she faces the camera, smartphone in one hand (natural slight hand-held shake); lettering on the garment stays exactly as in the opening frame;"),
+ # ห้อง (กระจกในฉากสะท้อนตัวหนังสือกลับด้านได้ทุกแบบคลิป)
+ ("a bright walk-in dressing room with neat clothes rails and a full-length mirror", "a bright walk-in dressing room with neat clothes rails"),
+ ("a bright minimal bedroom with a white bed, plants and a full-length standing mirror", "a bright minimal bedroom with a white bed and plants"),
+ ("rails, soft shop lights and a fitting-room mirror", "rails, soft shop lights and a fitting-room curtain"),
+ ("a big window, neutral tones and a full-length mirror", "a big window and neutral tones"),
+ ("exposed brick walls, big windows and a full-length mirror", "exposed brick walls and big windows"),
+ ("a round arch and a full-length mirror", "a round arch"),
+ ("soft beige tones, arched windows and a full-length mirror", "soft beige tones and arched windows"),
 ]
 
 
