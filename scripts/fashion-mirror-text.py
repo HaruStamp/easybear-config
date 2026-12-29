@@ -10,17 +10,17 @@ import json, os, sys
 FRAME = " She stands right behind a tall slim freestanding full-length frame, its edges framing her whole body." if os.environ.get('FRAME') else ""
 FIX = [
  # บท
- ("MIRROR SELFIE — ONE continuous take", "OOTD PHONE SELFIE — ONE continuous take"),
+ ("MIRROR SELFIE — ONE continuous take", "OOTD PHONE POSE — ONE continuous take"),
  ("The model stands in front of a full-length mirror holding a smartphone; we see her reflection head-to-toe, like a real seller's OOTD video.",
   "The model faces the camera, smartphone raised in one hand with its back camera toward us, head-to-toe, like a real seller's OOTD video."),
  ("She talks to the reflection the whole time.", "She talks to the camera the whole time."),
- (" If the chosen place has no mirror, put a full-length standing mirror in it.", " No place given = a tidy bedroom or dressing room. In sNen / camN never write mirror or reflection."),
+ (" If the chosen place has no mirror, put a full-length standing mirror in it.", " No place given = tidy bedroom or dressing room. In sNen / camN never write selfie, mirror or reflection."),
  # ภาพเปิด
  ("mirror selfie: the photo IS the reflection in a full-length mirror — the model holds a smartphone in one hand (phone visible in the reflection), full body head-to-toe visible, relaxed natural stance",
-  "OOTD phone selfie, seen straight-on: the model faces the camera with her smartphone raised in one hand, its back camera lenses pointing at us as if she takes this picture, the phone never covering the garment print; full body head-to-toe visible, relaxed natural stance." + FRAME + " The front of the garment looks exactly like the garment photo: same lettering, readable left to right, every print, pocket and button on the same side of the picture"),
+  "straight-on photo taken by a friend standing in front of her: the model faces the camera in an OOTD pose, her own smartphone raised in one hand with its back camera lenses toward us, the phone never covering the garment print; full body head-to-toe visible, relaxed natural stance." + FRAME + " The front of the garment looks exactly like the garment photo: same lettering, readable left to right, every print, pocket and button on the same side of the picture"),
  # วิดีโอ
  ("mirror selfie: we see the model's reflection in a full-length mirror; she holds a smartphone in one hand (visible in the reflection, natural slight hand-held shake);",
-  "OOTD selfie pose: she faces the camera, smartphone raised in one hand (slight hand-held shake); lettering on the garment stays exactly as in the opening frame;"),
+  "OOTD phone pose: she faces the camera, smartphone raised in one hand (slight hand-held shake); lettering on the garment stays exactly as in the opening frame;"),
  # เห็นหน้า / ซ่อนหน้า
  ("her face stays fully visible in the reflection.", "her face stays fully visible."),
  ("in front of her face, covering it in the reflection.", "in front of her face, covering it."),
