@@ -26721,7 +26721,36 @@
                                     "from": "tasks",
                                     "where": "status=error"
                                   },
-                                  " ตัว — กด “ลองใหม่ที่พลาด” ได้เลย"
+                                  {
+                                    "op": "cond",
+                                    "when": {
+                                      "op": "or",
+                                      "list": [
+                                        {
+                                          "op": "gt",
+                                          "a": {
+                                            "op": "count",
+                                            "from": "tasks",
+                                            "where": "meta.errorKind=limit",
+                                            "slot": "board"
+                                          },
+                                          "b": 0
+                                        },
+                                        {
+                                          "op": "gt",
+                                          "a": {
+                                            "op": "count",
+                                            "from": "tasks",
+                                            "where": "meta.errorKind=noretry",
+                                            "slot": "board"
+                                          },
+                                          "b": 0
+                                        }
+                                      ]
+                                    },
+                                    "then": " ตัว — เครดิต Flow อาจไม่พอ ดูยอดก่อน",
+                                    "else": " ตัว — กด “ลองใหม่ที่พลาด” ได้เลย"
+                                  }
                                 ]
                               },
                               "when": {
@@ -26778,7 +26807,7 @@
                                   }
                                 }
                               },
-                              "className": "!text-[13.5px] @[640px]:!text-[13px] font-bold truncate !text-red-500 !whitespace-normal @[420px]:!whitespace-nowrap"
+                              "className": "!text-[13.5px] @[640px]:!text-[13px] font-bold !text-red-500 !whitespace-normal"
                             },
                             {
                               "el": "text",
@@ -35652,27 +35681,677 @@
                                         "parts": [
                                           {
                                             "when": {
-                                              "op": "or",
+                                              "op": "eq",
+                                              "a": "{item.meta.errorKind}",
+                                              "b": "limit"
+                                            },
+                                            "value": {
+                                              "op": "concat",
+                                              "parts": [
+                                                "เครดิต Flow อาจไม่พอ",
+                                                {
+                                                  "op": "cond",
+                                                  "when": {
+                                                    "op": "gt",
+                                                    "a": {
+                                                      "op": "add",
+                                                      "a": {
+                                                        "op": "add",
+                                                        "a": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "and",
+                                                            "list": [
+                                                              {
+                                                                "op": "not",
+                                                                "a": {
+                                                                  "op": "eq",
+                                                                  "a": "{item.fields.s11en}",
+                                                                  "b": ""
+                                                                }
+                                                              },
+                                                              {
+                                                                "op": "gt",
+                                                                "a": "{values.svSec}",
+                                                                "b": "20"
+                                                              },
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video3.base64}",
+                                                                "b": ""
+                                                              },
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video3.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            ]
+                                                          },
+                                                          "then": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "eq",
+                                                                  "a": "{values.svRes}",
+                                                                  "b": "360p"
+                                                                },
+                                                                "then": "360p",
+                                                                "else": {
+                                                                  "op": "cond",
+                                                                  "when": {
+                                                                    "op": "or",
+                                                                    "list": [
+                                                                      {
+                                                                        "op": "contains",
+                                                                        "a": {
+                                                                          "op": "block",
+                                                                          "sep": "",
+                                                                          "parts": [
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              },
+                                                                              "value": "{item.pVidModel}"
+                                                                            },
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "eq",
+                                                                                    "a": "{item.pVidModel}",
+                                                                                    "b": ""
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "value": "{values.svModel}"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        "b": "Omni"
+                                                                      },
+                                                                      {
+                                                                        "op": "eq",
+                                                                        "a": "{values.svRes}",
+                                                                        "b": "360p"
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "then": "720p",
+                                                                  "else": ""
+                                                                }
+                                                              },
+                                                              "b": "360p"
+                                                            },
+                                                            "then": 10,
+                                                            "else": 30
+                                                          },
+                                                          "else": 0
+                                                        },
+                                                        "b": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "and",
+                                                            "list": [
+                                                              {
+                                                                "op": "not",
+                                                                "a": {
+                                                                  "op": "eq",
+                                                                  "a": "{item.fields.s6en}",
+                                                                  "b": ""
+                                                                }
+                                                              },
+                                                              {
+                                                                "op": "gt",
+                                                                "a": "{values.svSec}",
+                                                                "b": "10"
+                                                              },
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video2.base64}",
+                                                                "b": ""
+                                                              },
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video2.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            ]
+                                                          },
+                                                          "then": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "eq",
+                                                                  "a": "{values.svRes}",
+                                                                  "b": "360p"
+                                                                },
+                                                                "then": "360p",
+                                                                "else": {
+                                                                  "op": "cond",
+                                                                  "when": {
+                                                                    "op": "or",
+                                                                    "list": [
+                                                                      {
+                                                                        "op": "contains",
+                                                                        "a": {
+                                                                          "op": "block",
+                                                                          "sep": "",
+                                                                          "parts": [
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              },
+                                                                              "value": "{item.pVidModel}"
+                                                                            },
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "eq",
+                                                                                    "a": "{item.pVidModel}",
+                                                                                    "b": ""
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "value": "{values.svModel}"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        "b": "Omni"
+                                                                      },
+                                                                      {
+                                                                        "op": "eq",
+                                                                        "a": "{values.svRes}",
+                                                                        "b": "360p"
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "then": "720p",
+                                                                  "else": ""
+                                                                }
+                                                              },
+                                                              "b": "360p"
+                                                            },
+                                                            "then": 10,
+                                                            "else": 30
+                                                          },
+                                                          "else": 0
+                                                        }
+                                                      },
+                                                      "b": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video.base64}",
+                                                              "b": ""
+                                                            },
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          ]
+                                                        },
+                                                        "then": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "eq",
+                                                            "a": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "eq",
+                                                                "a": "{values.svRes}",
+                                                                "b": "360p"
+                                                              },
+                                                              "then": "360p",
+                                                              "else": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "or",
+                                                                  "list": [
+                                                                    {
+                                                                      "op": "contains",
+                                                                      "a": {
+                                                                        "op": "block",
+                                                                        "sep": "",
+                                                                        "parts": [
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            },
+                                                                            "value": "{item.pVidModel}"
+                                                                          },
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "value": "{values.svModel}"
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      "b": "Omni"
+                                                                    },
+                                                                    {
+                                                                      "op": "eq",
+                                                                      "a": "{values.svRes}",
+                                                                      "b": "360p"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "then": "720p",
+                                                                "else": ""
+                                                              }
+                                                            },
+                                                            "b": "360p"
+                                                          },
+                                                          "then": 10,
+                                                          "else": 30
+                                                        },
+                                                        "else": 0
+                                                      }
+                                                    },
+                                                    "b": 0
+                                                  },
+                                                  "then": {
+                                                    "op": "concat",
+                                                    "parts": [
+                                                      " คลิปนี้ต้องใช้อีก ",
+                                                      {
+                                                        "op": "add",
+                                                        "a": {
+                                                          "op": "add",
+                                                          "a": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "and",
+                                                              "list": [
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.fields.s11en}",
+                                                                    "b": ""
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "op": "gt",
+                                                                  "a": "{values.svSec}",
+                                                                  "b": "20"
+                                                                },
+                                                                {
+                                                                  "op": "eq",
+                                                                  "a": "{item.slots.video3.base64}",
+                                                                  "b": ""
+                                                                },
+                                                                {
+                                                                  "op": "eq",
+                                                                  "a": "{item.slots.video3.mediaId}",
+                                                                  "b": ""
+                                                                }
+                                                              ]
+                                                            },
+                                                            "then": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "eq",
+                                                                "a": {
+                                                                  "op": "cond",
+                                                                  "when": {
+                                                                    "op": "eq",
+                                                                    "a": "{values.svRes}",
+                                                                    "b": "360p"
+                                                                  },
+                                                                  "then": "360p",
+                                                                  "else": {
+                                                                    "op": "cond",
+                                                                    "when": {
+                                                                      "op": "or",
+                                                                      "list": [
+                                                                        {
+                                                                          "op": "contains",
+                                                                          "a": {
+                                                                            "op": "block",
+                                                                            "sep": "",
+                                                                            "parts": [
+                                                                              {
+                                                                                "when": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "eq",
+                                                                                    "a": "{item.pVidModel}",
+                                                                                    "b": ""
+                                                                                  }
+                                                                                },
+                                                                                "value": "{item.pVidModel}"
+                                                                              },
+                                                                              {
+                                                                                "when": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "not",
+                                                                                    "a": {
+                                                                                      "op": "eq",
+                                                                                      "a": "{item.pVidModel}",
+                                                                                      "b": ""
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "value": "{values.svModel}"
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          "b": "Omni"
+                                                                        },
+                                                                        {
+                                                                          "op": "eq",
+                                                                          "a": "{values.svRes}",
+                                                                          "b": "360p"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    "then": "720p",
+                                                                    "else": ""
+                                                                  }
+                                                                },
+                                                                "b": "360p"
+                                                              },
+                                                              "then": 10,
+                                                              "else": 30
+                                                            },
+                                                            "else": 0
+                                                          },
+                                                          "b": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "and",
+                                                              "list": [
+                                                                {
+                                                                  "op": "not",
+                                                                  "a": {
+                                                                    "op": "eq",
+                                                                    "a": "{item.fields.s6en}",
+                                                                    "b": ""
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "op": "gt",
+                                                                  "a": "{values.svSec}",
+                                                                  "b": "10"
+                                                                },
+                                                                {
+                                                                  "op": "eq",
+                                                                  "a": "{item.slots.video2.base64}",
+                                                                  "b": ""
+                                                                },
+                                                                {
+                                                                  "op": "eq",
+                                                                  "a": "{item.slots.video2.mediaId}",
+                                                                  "b": ""
+                                                                }
+                                                              ]
+                                                            },
+                                                            "then": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "eq",
+                                                                "a": {
+                                                                  "op": "cond",
+                                                                  "when": {
+                                                                    "op": "eq",
+                                                                    "a": "{values.svRes}",
+                                                                    "b": "360p"
+                                                                  },
+                                                                  "then": "360p",
+                                                                  "else": {
+                                                                    "op": "cond",
+                                                                    "when": {
+                                                                      "op": "or",
+                                                                      "list": [
+                                                                        {
+                                                                          "op": "contains",
+                                                                          "a": {
+                                                                            "op": "block",
+                                                                            "sep": "",
+                                                                            "parts": [
+                                                                              {
+                                                                                "when": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "eq",
+                                                                                    "a": "{item.pVidModel}",
+                                                                                    "b": ""
+                                                                                  }
+                                                                                },
+                                                                                "value": "{item.pVidModel}"
+                                                                              },
+                                                                              {
+                                                                                "when": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "not",
+                                                                                    "a": {
+                                                                                      "op": "eq",
+                                                                                      "a": "{item.pVidModel}",
+                                                                                      "b": ""
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "value": "{values.svModel}"
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          "b": "Omni"
+                                                                        },
+                                                                        {
+                                                                          "op": "eq",
+                                                                          "a": "{values.svRes}",
+                                                                          "b": "360p"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    "then": "720p",
+                                                                    "else": ""
+                                                                  }
+                                                                },
+                                                                "b": "360p"
+                                                              },
+                                                              "then": 10,
+                                                              "else": 30
+                                                            },
+                                                            "else": 0
+                                                          }
+                                                        },
+                                                        "b": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "and",
+                                                            "list": [
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video.base64}",
+                                                                "b": ""
+                                                              },
+                                                              {
+                                                                "op": "eq",
+                                                                "a": "{item.slots.video.mediaId}",
+                                                                "b": ""
+                                                              }
+                                                            ]
+                                                          },
+                                                          "then": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "eq",
+                                                                  "a": "{values.svRes}",
+                                                                  "b": "360p"
+                                                                },
+                                                                "then": "360p",
+                                                                "else": {
+                                                                  "op": "cond",
+                                                                  "when": {
+                                                                    "op": "or",
+                                                                    "list": [
+                                                                      {
+                                                                        "op": "contains",
+                                                                        "a": {
+                                                                          "op": "block",
+                                                                          "sep": "",
+                                                                          "parts": [
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              },
+                                                                              "value": "{item.pVidModel}"
+                                                                            },
+                                                                            {
+                                                                              "when": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "not",
+                                                                                  "a": {
+                                                                                    "op": "eq",
+                                                                                    "a": "{item.pVidModel}",
+                                                                                    "b": ""
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "value": "{values.svModel}"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        "b": "Omni"
+                                                                      },
+                                                                      {
+                                                                        "op": "eq",
+                                                                        "a": "{values.svRes}",
+                                                                        "b": "360p"
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "then": "720p",
+                                                                  "else": ""
+                                                                }
+                                                              },
+                                                              "b": "360p"
+                                                            },
+                                                            "then": 10,
+                                                            "else": 30
+                                                          },
+                                                          "else": 0
+                                                        }
+                                                      },
+                                                      " เครดิต"
+                                                    ]
+                                                  },
+                                                  "else": ""
+                                                },
+                                                " · ดูยอดที่รูปโปรไฟล์ ถ้าพอ รอสักครู่แล้วลองใหม่"
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "when": {
+                                              "op": "and",
                                               "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "eq",
+                                                    "a": "{item.meta.errorKind}",
+                                                    "b": "limit"
+                                                  }
+                                                },
                                                 {
                                                   "op": "eq",
                                                   "a": "{item.meta.errorKind}",
                                                   "b": "noretry"
+                                                }
+                                              ]
+                                            },
+                                            "value": {
+                                              "op": "concat",
+                                              "parts": [
+                                                "สร้างวิดีโอไม่สำเร็จ · ",
+                                                "{item.meta.error}"
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "when": {
+                                              "op": "and",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "eq",
+                                                    "a": "{item.meta.errorKind}",
+                                                    "b": "limit"
+                                                  }
                                                 },
                                                 {
-                                                  "op": "eq",
-                                                  "a": "{item.meta.errorKind}",
-                                                  "b": "policy"
-                                                },
-                                                {
-                                                  "op": "eq",
-                                                  "a": "{item.meta.errorKind}",
-                                                  "b": "unusual"
-                                                },
-                                                {
-                                                  "op": "eq",
-                                                  "a": "{item.meta.errorKind}",
-                                                  "b": "skipped"
+                                                  "op": "or",
+                                                  "list": [
+                                                    {
+                                                      "op": "eq",
+                                                      "a": "{item.meta.errorKind}",
+                                                      "b": "policy"
+                                                    },
+                                                    {
+                                                      "op": "eq",
+                                                      "a": "{item.meta.errorKind}",
+                                                      "b": "unusual"
+                                                    },
+                                                    {
+                                                      "op": "eq",
+                                                      "a": "{item.meta.errorKind}",
+                                                      "b": "skipped"
+                                                    }
+                                                  ]
                                                 }
                                               ]
                                             },
@@ -35680,32 +36359,45 @@
                                           },
                                           {
                                             "when": {
-                                              "op": "not",
-                                              "a": {
-                                                "op": "or",
-                                                "list": [
-                                                  {
+                                              "op": "and",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
                                                     "op": "eq",
                                                     "a": "{item.meta.errorKind}",
-                                                    "b": "noretry"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "policy"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "unusual"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "skipped"
+                                                    "b": "limit"
                                                   }
-                                                ]
-                                              }
+                                                },
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "noretry"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "policy"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "unusual"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "skipped"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
                                             },
                                             "value": "สร้างวิดีโอไม่สำเร็จ · ดูคลังใน Flow ก่อน คลิปอาจเสร็จแล้ว ถ้าไม่มีค่อยกดลองใหม่"
                                           }
@@ -39082,7 +39774,635 @@
                                         "when": {
                                           "op": "eq",
                                           "a": "{item.meta.errorKind}",
-                                          "b": "timeout"
+                                          "b": "limit"
+                                        },
+                                        "value": {
+                                          "op": "concat",
+                                          "parts": [
+                                            "เครดิต Flow อาจไม่พอ",
+                                            {
+                                              "op": "cond",
+                                              "when": {
+                                                "op": "gt",
+                                                "a": {
+                                                  "op": "add",
+                                                  "a": {
+                                                    "op": "add",
+                                                    "a": {
+                                                      "op": "cond",
+                                                      "when": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s11en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "20"
+                                                          },
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.base64}",
+                                                            "b": ""
+                                                          },
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video3.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        ]
+                                                      },
+                                                      "then": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "eq",
+                                                          "a": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": "{values.svRes}",
+                                                              "b": "360p"
+                                                            },
+                                                            "then": "360p",
+                                                            "else": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "or",
+                                                                "list": [
+                                                                  {
+                                                                    "op": "contains",
+                                                                    "a": {
+                                                                      "op": "block",
+                                                                      "sep": "",
+                                                                      "parts": [
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "eq",
+                                                                              "a": "{item.pVidModel}",
+                                                                              "b": ""
+                                                                            }
+                                                                          },
+                                                                          "value": "{item.pVidModel}"
+                                                                        },
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "value": "{values.svModel}"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    "b": "Omni"
+                                                                  },
+                                                                  {
+                                                                    "op": "eq",
+                                                                    "a": "{values.svRes}",
+                                                                    "b": "360p"
+                                                                  }
+                                                                ]
+                                                              },
+                                                              "then": "720p",
+                                                              "else": ""
+                                                            }
+                                                          },
+                                                          "b": "360p"
+                                                        },
+                                                        "then": 10,
+                                                        "else": 30
+                                                      },
+                                                      "else": 0
+                                                    },
+                                                    "b": {
+                                                      "op": "cond",
+                                                      "when": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "not",
+                                                            "a": {
+                                                              "op": "eq",
+                                                              "a": "{item.fields.s6en}",
+                                                              "b": ""
+                                                            }
+                                                          },
+                                                          {
+                                                            "op": "gt",
+                                                            "a": "{values.svSec}",
+                                                            "b": "10"
+                                                          },
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.base64}",
+                                                            "b": ""
+                                                          },
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video2.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        ]
+                                                      },
+                                                      "then": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "eq",
+                                                          "a": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": "{values.svRes}",
+                                                              "b": "360p"
+                                                            },
+                                                            "then": "360p",
+                                                            "else": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "or",
+                                                                "list": [
+                                                                  {
+                                                                    "op": "contains",
+                                                                    "a": {
+                                                                      "op": "block",
+                                                                      "sep": "",
+                                                                      "parts": [
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "eq",
+                                                                              "a": "{item.pVidModel}",
+                                                                              "b": ""
+                                                                            }
+                                                                          },
+                                                                          "value": "{item.pVidModel}"
+                                                                        },
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "value": "{values.svModel}"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    "b": "Omni"
+                                                                  },
+                                                                  {
+                                                                    "op": "eq",
+                                                                    "a": "{values.svRes}",
+                                                                    "b": "360p"
+                                                                  }
+                                                                ]
+                                                              },
+                                                              "then": "720p",
+                                                              "else": ""
+                                                            }
+                                                          },
+                                                          "b": "360p"
+                                                        },
+                                                        "then": 10,
+                                                        "else": 30
+                                                      },
+                                                      "else": 0
+                                                    }
+                                                  },
+                                                  "b": {
+                                                    "op": "cond",
+                                                    "when": {
+                                                      "op": "and",
+                                                      "list": [
+                                                        {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.base64}",
+                                                          "b": ""
+                                                        },
+                                                        {
+                                                          "op": "eq",
+                                                          "a": "{item.slots.video.mediaId}",
+                                                          "b": ""
+                                                        }
+                                                      ]
+                                                    },
+                                                    "then": {
+                                                      "op": "cond",
+                                                      "when": {
+                                                        "op": "eq",
+                                                        "a": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "eq",
+                                                            "a": "{values.svRes}",
+                                                            "b": "360p"
+                                                          },
+                                                          "then": "360p",
+                                                          "else": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "or",
+                                                              "list": [
+                                                                {
+                                                                  "op": "contains",
+                                                                  "a": {
+                                                                    "op": "block",
+                                                                    "sep": "",
+                                                                    "parts": [
+                                                                      {
+                                                                        "when": {
+                                                                          "op": "not",
+                                                                          "a": {
+                                                                            "op": "eq",
+                                                                            "a": "{item.pVidModel}",
+                                                                            "b": ""
+                                                                          }
+                                                                        },
+                                                                        "value": "{item.pVidModel}"
+                                                                      },
+                                                                      {
+                                                                        "when": {
+                                                                          "op": "not",
+                                                                          "a": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "eq",
+                                                                              "a": "{item.pVidModel}",
+                                                                              "b": ""
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "value": "{values.svModel}"
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "b": "Omni"
+                                                                },
+                                                                {
+                                                                  "op": "eq",
+                                                                  "a": "{values.svRes}",
+                                                                  "b": "360p"
+                                                                }
+                                                              ]
+                                                            },
+                                                            "then": "720p",
+                                                            "else": ""
+                                                          }
+                                                        },
+                                                        "b": "360p"
+                                                      },
+                                                      "then": 10,
+                                                      "else": 30
+                                                    },
+                                                    "else": 0
+                                                  }
+                                                },
+                                                "b": 0
+                                              },
+                                              "then": {
+                                                "op": "concat",
+                                                "parts": [
+                                                  " คลิปนี้ต้องใช้อีก ",
+                                                  {
+                                                    "op": "add",
+                                                    "a": {
+                                                      "op": "add",
+                                                      "a": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s11en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "20"
+                                                            },
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.base64}",
+                                                              "b": ""
+                                                            },
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video3.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          ]
+                                                        },
+                                                        "then": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "eq",
+                                                            "a": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "eq",
+                                                                "a": "{values.svRes}",
+                                                                "b": "360p"
+                                                              },
+                                                              "then": "360p",
+                                                              "else": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "or",
+                                                                  "list": [
+                                                                    {
+                                                                      "op": "contains",
+                                                                      "a": {
+                                                                        "op": "block",
+                                                                        "sep": "",
+                                                                        "parts": [
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            },
+                                                                            "value": "{item.pVidModel}"
+                                                                          },
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "value": "{values.svModel}"
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      "b": "Omni"
+                                                                    },
+                                                                    {
+                                                                      "op": "eq",
+                                                                      "a": "{values.svRes}",
+                                                                      "b": "360p"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "then": "720p",
+                                                                "else": ""
+                                                              }
+                                                            },
+                                                            "b": "360p"
+                                                          },
+                                                          "then": 10,
+                                                          "else": 30
+                                                        },
+                                                        "else": 0
+                                                      },
+                                                      "b": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "and",
+                                                          "list": [
+                                                            {
+                                                              "op": "not",
+                                                              "a": {
+                                                                "op": "eq",
+                                                                "a": "{item.fields.s6en}",
+                                                                "b": ""
+                                                              }
+                                                            },
+                                                            {
+                                                              "op": "gt",
+                                                              "a": "{values.svSec}",
+                                                              "b": "10"
+                                                            },
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.base64}",
+                                                              "b": ""
+                                                            },
+                                                            {
+                                                              "op": "eq",
+                                                              "a": "{item.slots.video2.mediaId}",
+                                                              "b": ""
+                                                            }
+                                                          ]
+                                                        },
+                                                        "then": {
+                                                          "op": "cond",
+                                                          "when": {
+                                                            "op": "eq",
+                                                            "a": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "eq",
+                                                                "a": "{values.svRes}",
+                                                                "b": "360p"
+                                                              },
+                                                              "then": "360p",
+                                                              "else": {
+                                                                "op": "cond",
+                                                                "when": {
+                                                                  "op": "or",
+                                                                  "list": [
+                                                                    {
+                                                                      "op": "contains",
+                                                                      "a": {
+                                                                        "op": "block",
+                                                                        "sep": "",
+                                                                        "parts": [
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            },
+                                                                            "value": "{item.pVidModel}"
+                                                                          },
+                                                                          {
+                                                                            "when": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "not",
+                                                                                "a": {
+                                                                                  "op": "eq",
+                                                                                  "a": "{item.pVidModel}",
+                                                                                  "b": ""
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "value": "{values.svModel}"
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      "b": "Omni"
+                                                                    },
+                                                                    {
+                                                                      "op": "eq",
+                                                                      "a": "{values.svRes}",
+                                                                      "b": "360p"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "then": "720p",
+                                                                "else": ""
+                                                              }
+                                                            },
+                                                            "b": "360p"
+                                                          },
+                                                          "then": 10,
+                                                          "else": 30
+                                                        },
+                                                        "else": 0
+                                                      }
+                                                    },
+                                                    "b": {
+                                                      "op": "cond",
+                                                      "when": {
+                                                        "op": "and",
+                                                        "list": [
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video.base64}",
+                                                            "b": ""
+                                                          },
+                                                          {
+                                                            "op": "eq",
+                                                            "a": "{item.slots.video.mediaId}",
+                                                            "b": ""
+                                                          }
+                                                        ]
+                                                      },
+                                                      "then": {
+                                                        "op": "cond",
+                                                        "when": {
+                                                          "op": "eq",
+                                                          "a": {
+                                                            "op": "cond",
+                                                            "when": {
+                                                              "op": "eq",
+                                                              "a": "{values.svRes}",
+                                                              "b": "360p"
+                                                            },
+                                                            "then": "360p",
+                                                            "else": {
+                                                              "op": "cond",
+                                                              "when": {
+                                                                "op": "or",
+                                                                "list": [
+                                                                  {
+                                                                    "op": "contains",
+                                                                    "a": {
+                                                                      "op": "block",
+                                                                      "sep": "",
+                                                                      "parts": [
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "eq",
+                                                                              "a": "{item.pVidModel}",
+                                                                              "b": ""
+                                                                            }
+                                                                          },
+                                                                          "value": "{item.pVidModel}"
+                                                                        },
+                                                                        {
+                                                                          "when": {
+                                                                            "op": "not",
+                                                                            "a": {
+                                                                              "op": "not",
+                                                                              "a": {
+                                                                                "op": "eq",
+                                                                                "a": "{item.pVidModel}",
+                                                                                "b": ""
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "value": "{values.svModel}"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    "b": "Omni"
+                                                                  },
+                                                                  {
+                                                                    "op": "eq",
+                                                                    "a": "{values.svRes}",
+                                                                    "b": "360p"
+                                                                  }
+                                                                ]
+                                                              },
+                                                              "then": "720p",
+                                                              "else": ""
+                                                            }
+                                                          },
+                                                          "b": "360p"
+                                                        },
+                                                        "then": 10,
+                                                        "else": 30
+                                                      },
+                                                      "else": 0
+                                                    }
+                                                  },
+                                                  " เครดิต"
+                                                ]
+                                              },
+                                              "else": ""
+                                            },
+                                            " · ดูยอดที่รูปโปรไฟล์ ถ้าพอ รอสักครู่แล้วลองใหม่"
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "when": {
+                                          "op": "and",
+                                          "list": [
+                                            {
+                                              "op": "not",
+                                              "a": {
+                                                "op": "eq",
+                                                "a": "{item.meta.errorKind}",
+                                                "b": "limit"
+                                              }
+                                            },
+                                            {
+                                              "op": "eq",
+                                              "a": "{item.meta.errorKind}",
+                                              "b": "timeout"
+                                            }
+                                          ]
                                         },
                                         "value": "ดูคลังใน Flow ก่อน คลิปอาจเสร็จแล้ว ถ้าไม่มีค่อยกดลองใหม่ · ถ้า Flow แจ้งว่าติดเงื่อนไข ให้เปลี่ยนรูปตั้งต้น"
                                       },
@@ -39095,36 +40415,49 @@
                                               "a": {
                                                 "op": "eq",
                                                 "a": "{item.meta.errorKind}",
-                                                "b": "timeout"
+                                                "b": "limit"
                                               }
                                             },
                                             {
-                                              "op": "not",
-                                              "a": {
-                                                "op": "or",
-                                                "list": [
-                                                  {
+                                              "op": "and",
+                                              "list": [
+                                                {
+                                                  "op": "not",
+                                                  "a": {
                                                     "op": "eq",
                                                     "a": "{item.meta.errorKind}",
-                                                    "b": "noretry"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "policy"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "unusual"
-                                                  },
-                                                  {
-                                                    "op": "eq",
-                                                    "a": "{item.meta.errorKind}",
-                                                    "b": "skipped"
+                                                    "b": "timeout"
                                                   }
-                                                ]
-                                              }
+                                                },
+                                                {
+                                                  "op": "not",
+                                                  "a": {
+                                                    "op": "or",
+                                                    "list": [
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "noretry"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "policy"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "unusual"
+                                                      },
+                                                      {
+                                                        "op": "eq",
+                                                        "a": "{item.meta.errorKind}",
+                                                        "b": "skipped"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
                                             }
                                           ]
                                         },
@@ -39138,27 +40471,40 @@
                                       },
                                       {
                                         "when": {
-                                          "op": "or",
+                                          "op": "and",
                                           "list": [
                                             {
-                                              "op": "eq",
-                                              "a": "{item.meta.errorKind}",
-                                              "b": "noretry"
+                                              "op": "not",
+                                              "a": {
+                                                "op": "eq",
+                                                "a": "{item.meta.errorKind}",
+                                                "b": "limit"
+                                              }
                                             },
                                             {
-                                              "op": "eq",
-                                              "a": "{item.meta.errorKind}",
-                                              "b": "policy"
-                                            },
-                                            {
-                                              "op": "eq",
-                                              "a": "{item.meta.errorKind}",
-                                              "b": "unusual"
-                                            },
-                                            {
-                                              "op": "eq",
-                                              "a": "{item.meta.errorKind}",
-                                              "b": "skipped"
+                                              "op": "or",
+                                              "list": [
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.meta.errorKind}",
+                                                  "b": "noretry"
+                                                },
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.meta.errorKind}",
+                                                  "b": "policy"
+                                                },
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.meta.errorKind}",
+                                                  "b": "unusual"
+                                                },
+                                                {
+                                                  "op": "eq",
+                                                  "a": "{item.meta.errorKind}",
+                                                  "b": "skipped"
+                                                }
+                                              ]
                                             }
                                           ]
                                         },
